@@ -1,7 +1,15 @@
+{% load i18n %}
 <!-- "strings" on big binaries can easily result in millions of hits, avoid rendering them unless needed: -->
 {% if list|length != 0 %}
 <details {% if list|length < limit %}open{% endif %}>
-  <summary>{% if list|length < limit %}Showing{% else %}Show{% endif %} all <strong>{{ list | length }}</strong> {{ type }}</summary>
+  {% trans type as type_label %}
+  <summary>
+    {% if list|length < limit %}
+      {% blocktrans with count=list|length type_label=type_label %}Showing all <strong>{{ count }}</strong> {{ type_label }}{% endblocktrans %}
+    {% else %}
+      {% blocktrans with count=list|length type_label=type_label %}Show all <strong>{{ count }}</strong> {{ type_label }}{% endblocktrans %}
+    {% endif %}
+  </summary>
   {% for val in list %}
     {{ val }}<br/>
   {% endfor %}

@@ -1,5 +1,5 @@
 {% extends "base/base_layout.html" %}
-   {% load static %}
+   {% load static i18n %}
      {% block sidebar_option %}
       sidebar-mini
      {% endblock %}
@@ -50,7 +50,7 @@
         <!-- Sidebar user panel (optional) -->
       <div class="user-panel mt-3 pb-3 mb-3 d-flex">
         <div class="info">
-          <a href="#" class="d-block">Static Analyzer</a>
+          <a href="#" class="d-block">{% trans "Static Analyzer" %}</a>
         </div>
       </div>
 
@@ -62,7 +62,7 @@
             <a href="#information" class="nav-link">
               <i class="nav-icon fas fa-info-circle"></i>
               <p>
-                Information
+                {% trans "Information" %}
               </p>
             </a>
           </li>
@@ -70,7 +70,7 @@
             <a href="#scan_options" class="nav-link">
               <i class="nav-icon fas fa-cog"></i>
               <p>
-                Scan Options
+                {% trans "Scan Options" %}
               </p>
             </a>
           </li>
@@ -79,7 +79,7 @@
             <a href="#certificate" class="nav-link">
               <i class="nav-icon fas fa-certificate"></i>
               <p>
-                Signer Certificate
+                {% trans "Signer Certificate" %}
               </p>
             </a>
           </li>
@@ -87,7 +87,7 @@
             <a href="#permissions" class="nav-link">
               <i class="nav-icon fas fa-list"></i>
               <p>
-                Permissions
+                {% trans "Permissions" %}
               </p>
             </a>
           </li>
@@ -95,7 +95,7 @@
             <a href="#android_api" class="nav-link">
               <i class="nav-icon fab fa-android"></i>
               <p>
-                Android API
+                {% trans "Android API" %}
               </p>
             </a>
           </li>
@@ -103,7 +103,7 @@
             <a href="#browsable" class="nav-link">
               <i class="nav-icon fas fa-clone"></i>
               <p>
-                Browsable Activities
+                {% trans "Browsable Activities" %}
               </p>
             </a>
           </li>
@@ -112,7 +112,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fas fa-shield-alt"></i>
               <p>
-                Security Analysis
+                {% trans "Security Analysis" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -122,7 +122,7 @@
                 <a href="#network_security" class="nav-link">
                   <i class="nav-icon fas fa-lock"></i>
                   <p>
-                    Network Security
+                    {% trans "Network Security" %}
                   </p>
                 </a>
               </li>
@@ -130,47 +130,47 @@
                 <a href="#certificate_analysis" class="nav-link">
                   <i class="nav-icon fa fa-id-card"></i>
                   <p>
-                    Certificate Analysis
+                    {% trans "Certificate Analysis" %}
                   </p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#manifest" class="nav-link">
                   <i class="fas fa-search nav-icon"></i>
-                  <p>Manifest Analysis</p>
+                  <p>{% trans "Manifest Analysis" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#code_analysis" class="nav-link">
                   <i class="fa fa-code nav-icon"></i>
-                  <p>Code Analysis</p>
+                  <p>{% trans "Code Analysis" %}</p>
                 </a>
               </li>
               {% endif %}
               <li class="nav-item">
                 <a href="#binary_analysis" class="nav-link">
                   <i class="nav-icon fas fa-flag"></i>
-                  <p>Binary Analysis</p>
+                  <p>{% trans "Binary Analysis" %}</p>
                 </a>
               </li>
               {% if app_type not in 'so' %}
               <li class="nav-item">
                 <a href="#niap_analysis" class="nav-link">
                   <i class="fa fa-id-badge nav-icon"></i>
-                  <p> NIAP Analysis</p>
+                  <p>{% trans "NIAP Analysis" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#file_analysis" class="nav-link">
                   <i class="fa fa-file nav-icon"></i>
-                  <p>File Analysis</p>
+                  <p>{% trans "File Analysis" %}</p>
                 </a>
               </li>
               {% endif %}
               <li class="nav-item">
                 <a href="#firebase" class="nav-link">
                   <i class="fas fa-database nav-icon"></i>
-                  <p>Firebase Analysis</p>
+                  <p>{% trans "Firebase Analysis" %}</p>
                 </a>
               </li>
             </ul>
@@ -179,7 +179,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fa fa-bug"></i>
               <p>
-                Malware Analysis
+                {% trans "Malware Analysis" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -187,20 +187,20 @@
               <li class="nav-item">
                 <a href="#malware_lookup" class="nav-link">
                   <i class="fa fa-ban nav-icon"></i>
-                  <p>Malware Lookup</p>
+                  <p>{% trans "Malware Lookup" %}</p>
                 </a>
               </li>
               {% if app_type not in 'so' %}
               <li class="nav-item">
                 <a href="#apkid" class="nav-link">
                   <i class="fas fa-fingerprint nav-icon"></i>
-                  <p>APKiD Analysis</p>
+                  <p>{% trans "APKiD Analysis" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#behaviour" class="nav-link">
                   <i class="fas fa-sitemap nav-icon"></i>
-                  <p>Behaviour Analysis</p>
+                  <p>{% trans "Behaviour Analysis" %}</p>
                 </a>
               </li>
               {% endif %}
@@ -216,20 +216,20 @@
               <li class="nav-item">
                 <a href="#malware_permissions" class="nav-link">
                   <i class="fa fa-braille nav-icon"></i>
-                  <p>Abused Permissions</p>
+                  <p>{% trans "Abused Permissions" %}</p>
                 </a>
               </li>
               {% endif %}
               <li class="nav-item">
                 <a href="#serverlocations" class="nav-link">
                   <i class="fas fa-globe-asia nav-icon"></i>
-                  <p>Server Locations</p>
+                  <p>{% trans "Server Locations" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#malware_check" class="nav-link">
                   <i class="fab fa-searchengin nav-icon"></i>
-                  <p>Domain Malware Check</p>
+                  <p>{% trans "Domain Malware Check" %}</p>
                 </a>
               </li>
             </ul>
@@ -238,7 +238,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fa fa-plus"></i>
               <p>
-                Reconnaissance
+                {% trans "Reconnaissance" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -252,27 +252,27 @@
               <li class="nav-item">
                 <a href="#emails" class="nav-link">
                   <i class="fas fa-envelope nav-icon"></i>
-                  <p>Emails</p>
+                  <p>{% trans "Emails" %}</p>
                 </a>
               </li>
               {% if app_type not in 'so' %}
               <li class="nav-item">
                 <a href="#trackers" class="nav-link">
                   <i class="fas fa-user-secret nav-icon"></i>
-                  <p>Trackers</p>
+                  <p>{% trans "Trackers" %}</p>
                 </a>
               </li>
               {% endif %}
               <li class="nav-item">
                 <a href="#secrets" class="nav-link">
                   <i class="fas fa-key nav-icon"></i>
-                  <p>Hardcoded Secrets</p>
+                  <p>{% trans "Hardcoded Secrets" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#strings" class="nav-link">
                   <i class="fas fa-font nav-icon"></i>
-                  <p>Strings</p>
+                  <p>{% trans "Strings" %}</p>
                 </a>
               </li>
             </ul>
@@ -281,7 +281,7 @@
           <li class="nav-item">
             <a href="#symbols" class="nav-link">
               <i class="fa fa-th nav-icon"></i>
-                <p>Symbols</p>
+                <p>{% trans "Symbols" %}</p>
             </a>
           </li>
           {% endif %}
@@ -290,7 +290,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fas fa-th-large"></i>
               <p>
-                Components
+                {% trans "Components" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -298,31 +298,31 @@
               <li class="nav-item">
                 <a href="#activities" class="nav-link">
                   <i class="fa fa-language nav-icon"></i>
-                  <p>Activities</p>
+                  <p>{% trans "Activities" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#services" class="nav-link">
                   <i class="fa fa-cogs nav-icon"></i>
-                  <p>Services</p>
+                  <p>{% trans "Services" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#receivers" class="nav-link">
                   <i class="fa fa-assistive-listening-systems nav-icon"></i>
-                  <p>Receivers</p>
+                  <p>{% trans "Receivers" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#providers" class="nav-link">
                   <i class="fa fa-database nav-icon"></i>
-                  <p>Providers</p>
+                  <p>{% trans "Providers" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#libraries" class="nav-link">
                   <i class="fab fa-buffer nav-icon"></i>
-                  <p>Libraries</p>
+                  <p>{% trans "Libraries" %}</p>
                 </a>
               </li>
               <li class="nav-item">
@@ -334,7 +334,7 @@
                <li class="nav-item">
                 <a href="#files" class="nav-link">
                   <i class="far fa-copy nav-icon"></i>
-                  <p>Files</p>
+                  <p>{% trans "Files" %}</p>
                 </a>
               </li>
             </ul>
@@ -344,7 +344,7 @@
               <a href="{% url "pdf" checksum=md5 %}" class="nav-link">
               <i class="nav-icon fas fa-file-pdf"></i>
               <p>
-                PDF Report
+                {% trans "PDF Report" %}
               </p>
              </a>
             </li>
@@ -352,7 +352,7 @@
               <a href="javascript:window.print()" class="nav-link">
               <i class="nav-icon fa fa-print"></i>
               <p>
-                Print Report
+                {% trans "Print Report" %}
               </p>
              </a>
             </li>
@@ -361,7 +361,7 @@
               <a href="{% url "dynamic_report" checksum=md5 %}" class="nav-link">
               <i class="nav-icon fas fa-file-alt"></i>
               <p>
-                Dynamic Analysis Report
+                {% trans "Dynamic Analysis Report" %}
               </p>
              </a>
             </li>
@@ -371,7 +371,7 @@
               <a onclick="dynamic_loader()" href="{% url "dynamic_analyzer" checksum=md5 %}" class="nav-link">
               <i class="nav-icon fa fa-play-circle"></i>
               <p>
-                Start Dynamic Analysis
+                {% trans "Start Dynamic Analysis" %}
               </p>
              </a>
             </li>
@@ -412,38 +412,38 @@
                 <div class="row">
        
                 <div class="col-2">
-                  <p><strong><i class="fas fa-check-double"></i> APP SCORES</strong></p>
+                  <p><strong><i class="fas fa-check-double"></i> {% trans "APP SCORES" %}</strong></p>
           {% if app_type not in 'so' %}
                   <img id="app_icon" src="{% if icon_path %}/download/{{icon_path}}{% else %}{% static 'img/no_icon.png' %}{% endif %}"/>
                   <p>
                   {% if average_cvss %}
-                  <span class="badge bg-info">Average CVSS</span> <strong>{{ average_cvss }} </strong><br/>
+                  <span class="badge bg-info">{% trans "Average CVSS" %}</span> <strong>{{ average_cvss }} </strong><br/>
                   {% endif %}
-                  <span class="badge bg-{% if appsec.security_score < 40 %}danger{% elif appsec.security_score == 100 %}success{% else %}warning{% endif %}">Security Score</span> <strong>{{ appsec.security_score }}/100 </strong><br/>
+                  <span class="badge bg-{% if appsec.security_score < 40 %}danger{% elif appsec.security_score == 100 %}success{% else %}warning{% endif %}">{% trans "Security Score" %}</span> <strong>{{ appsec.security_score }}/100 </strong><br/>
            {% endif %}
                   {% if trackers.detected_trackers > 0 %}
-                    <span class="badge bg-warning">Trackers Detection</span> <strong>{{ trackers.detected_trackers }}/{{ trackers.total_trackers }}</strong><br/>
+                    <span class="badge bg-warning">{% trans "Trackers Detection" %}</span> <strong>{{ trackers.detected_trackers }}/{{ trackers.total_trackers }}</strong><br/>
                   {% else %}
-                    <span class="badge bg-success">Trackers Detection</span> <strong>{{ trackers.detected_trackers }}/{{ trackers.total_trackers }}</strong><br/>
+                    <span class="badge bg-success">{% trans "Trackers Detection" %}</span> <strong>{{ trackers.detected_trackers }}/{{ trackers.total_trackers }}</strong><br/>
                   {% endif %}
                   {% if virus_total and virus_total.items|length > 9 %}
                     {% if virus_total.positives > 0 %}
-                      <span class="badge bg-danger">VirusTotal Detection</span> <strong>{{ virus_total.positives }}/{{ virus_total.total }}</strong><br/>
+                      <span class="badge bg-danger">{% trans "VirusTotal Detection" %}</span> <strong>{{ virus_total.positives }}/{{ virus_total.total }}</strong><br/>
                     {% else %}
-                      <span class="badge bg-success">VirusTotal Detection</span> <strong>{{ virus_total.positives }}/{{ virus_total.total }}</strong><br/>
+                      <span class="badge bg-success">{% trans "VirusTotal Detection" %}</span> <strong>{{ virus_total.positives }}/{{ virus_total.total }}</strong><br/>
                     {% endif %}
                   {% endif %}
                 </p>
                 {% if app_type not in 'so' %}
-                  <p> <a href="{% url 'appsec_dashboard' checksum=md5 %}" class="btn btn-outline-primary btn-sm" role="button"><i class="fas fa-user-shield"></i> MobSF Scorecard</a></p>
+                  <p> <a href="{% url 'appsec_dashboard' checksum=md5 %}" class="btn btn-outline-primary btn-sm" role="button"><i class="fas fa-user-shield"></i> {% trans "MobSF Scorecard" %}</a></p>
                 {% endif %}
                 </div>
    
                 <div class="col-6">
-                  <p><strong><i class="fas fa-box-open"></i> FILE INFORMATION </strong></p>
-                  <span class="badge bg-primary">File Name</span>
+                  <p><strong><i class="fas fa-box-open"></i> {% trans "FILE INFORMATION" %}</strong></p>
+                  <span class="badge bg-primary">{% trans "File Name" %}</span>
                   {{ file_name }}<br/>
-                  <span class="badge bg-primary">Size</span>
+                  <span class="badge bg-primary">{% trans "Size" %}</span>
                   {{ size }}<br/>
                   <span class="badge bg-primary">MD5</span>
                   {{ md5 }}<br/>
@@ -454,22 +454,22 @@
                 </div>
                 {% if app_type not in 'jar,aar,so' %}
                 <div class="col-4">
-                  <p><strong><i class="fas fa-info"></i> APP INFORMATION </strong></p>
-                  <span class="badge bg-primary">App Name</span>
+                  <p><strong><i class="fas fa-info"></i> {% trans "APP INFORMATION" %}</strong></p>
+                  <span class="badge bg-primary">{% trans "App Name" %}</span>
                   {{ app_name }}<br/>
-                  <span class="badge bg-primary">Package Name</span>
+                  <span class="badge bg-primary">{% trans "Package Name" %}</span>
                   {{ package_name }}<br/>
-                  <span class="badge bg-primary">Main Activity</span>
+                  <span class="badge bg-primary">{% trans "Main Activity" %}</span>
                   {{ main_activity }}<br/>
-                  <span class="badge bg-primary">Target SDK</span>
+                  <span class="badge bg-primary">{% trans "Target SDK" %}</span>
                   {{ target_sdk }}
-                  <span class="badge bg-primary">Min SDK</span>
+                  <span class="badge bg-primary">{% trans "Min SDK" %}</span>
                     {{ min_sdk }}
-                  <span class="badge bg-primary">Max SDK</span>
+                  <span class="badge bg-primary">{% trans "Max SDK" %}</span>
                     {{ max_sdk }}<br/>
-                  <span class="badge bg-primary">Android Version Name</span>
+                  <span class="badge bg-primary">{% trans "Android Version Name" %}</span>
                   {{ version_name }}
-                <span class="badge bg-primary">Android Version Code</span>
+                <span class="badge bg-primary">{% trans "Android Version Code" %}</span>
                 {{ version_code }}
                 </div>
                 {% endif %}
@@ -484,40 +484,40 @@
           <div class="card">
             <div class="card-body">
                 <p>
-                <strong><i class="fab fa-google-play"></i> PLAYSTORE INFORMATION</strong>
+                <strong><i class="fab fa-google-play"></i> {% trans "PLAYSTORE INFORMATION" %}</strong>
                 </p>
-                    <span class="badge bg-info">Title</span>
+                    <span class="badge bg-info">{% trans "Title" %}</span>
                       {{ playstore_details.title }} <br/>
-                    <span class="badge bg-info">Score</span>
+                    <span class="badge bg-info">{% trans "Score" %}</span>
                       {{ playstore_details.score}}
-                    <span class="badge bg-info">Installs</span>
+                    <span class="badge bg-info">{% trans "Installs" %}</span>
                       {{ playstore_details.installs }}
-                    <span class="badge bg-info">Price</span>
+                    <span class="badge bg-info">{% trans "Price" %}</span>
                         {{ playstore_details.price }}
-                    <span class="badge bg-info">Android Version Support</span>
+                    <span class="badge bg-info">{% trans "Android Version Support" %}</span>
                       {{ playstore_details.androidVersionText }}
-                      <span class="badge bg-info">Category</span>
+                      <span class="badge bg-info">{% trans "Category" %}</span>
                       {{ playstore_details.genre }}
-                      <span class="badge bg-info">Play Store URL</span>
+                      <span class="badge bg-info">{% trans "Play Store URL" %}</span>
                         <a target="_blank" href="{{ playstore_details.url }}" rel="noopener noreferrer"> {{ package_name }} </a>
                     <br/>
-                    <span class="badge bg-info">Developer</span>
+                    <span class="badge bg-info">{% trans "Developer" %}</span>
                         {{playstore_details.developer}},
-                       <span class="badge bg-info">Developer ID</span>
+                       <span class="badge bg-info">{% trans "Developer ID" %}</span>
                         {{playstore_details.developerId}} <br/>
-                        <span class="badge bg-info">Developer Address</span>
+                        <span class="badge bg-info">{% trans "Developer Address" %}</span>
                         {{playstore_details.developerAddress}} <br/>
-                        <span class="badge bg-info">Developer Website</span>
+                        <span class="badge bg-info">{% trans "Developer Website" %}</span>
                         {{playstore_details.developerWebsite}} <br/>
-                        <span class="badge bg-info">Developer Email</span>
+                        <span class="badge bg-info">{% trans "Developer Email" %}</span>
                         {{playstore_details.developerEmail}}
                   <br/>
-                  <span class="badge bg-info">Release Date</span>
+                  <span class="badge bg-info">{% trans "Release Date" %}</span>
                       {{ playstore_details.released }}
-                  <span class="badge bg-info">Privacy Policy</span>
-                  <a target="_blank" href="{{ playstore_details.privacyPolicy }}" rel="noopener noreferrer">Privacy link</a>
+                  <span class="badge bg-info">{% trans "Privacy Policy" %}</span>
+                  <a target="_blank" href="{{ playstore_details.privacyPolicy }}" rel="noopener noreferrer">{% trans "Privacy link" %}</a>
                   <br/>
-                      <span class="badge bg-info">Description</span>
+                      <span class="badge bg-info">{% trans "Description" %}</span>
                       <pre id="pre-wrap">{{ playstore_details.description }}</pre>
             </div>
           </div><!-- /.card -->
@@ -545,12 +545,12 @@
                           <div class="inner">
                             <h3> {{ exported_count.exported_activities }} / {{ activities | length }}</h3>
 
-                            <p>EXPORTED ACTIVITIES</p>
+                            <p>{% trans "EXPORTED ACTIVITIES" %}</p>
                           </div>
                           <div class="icon">
                             <i class="fa fa-language"></i>
                           </div>
-                          <a href="#activities" class="small-box-footer">View All <i class="fas fa-arrow-circle-down"></i></a>
+                          <a href="#activities" class="small-box-footer">{% trans "View All" %} <i class="fas fa-arrow-circle-down"></i></a>
                         </div>
                       </div>
                       <!-- ./col -->
@@ -560,12 +560,12 @@
                           <div class="inner">
                             <h3>{{ exported_count.exported_services }} / {{ services | length }}</h3>
 
-                            <p>EXPORTED SERVICES</p>
+                            <p>{% trans "EXPORTED SERVICES" %}</p>
                           </div>
                           <div class="icon">
                             <i class="fa fa-cogs"></i>
                           </div>
-                          <a href="#services" class="small-box-footer">View All <i class="fas fa-arrow-circle-down"></i></a>
+                          <a href="#services" class="small-box-footer">{% trans "View All" %} <i class="fas fa-arrow-circle-down"></i></a>
                         </div>
                       </div>
                       <!-- ./col -->
@@ -575,12 +575,12 @@
                           <div class="inner">
                             <h3>{{ exported_count.exported_receivers }} / {{ receivers | length }}</h3>
 
-                            <p>EXPORTED RECEIVERS</p>
+                            <p>{% trans "EXPORTED RECEIVERS" %}</p>
                           </div>
                           <div class="icon">
                             <i class="fa fa-assistive-listening-systems"></i>
                           </div>
-                          <a href="#receivers" class="small-box-footer">View All <i class="fas fa-arrow-circle-down"></i></a>
+                          <a href="#receivers" class="small-box-footer">{% trans "View All" %} <i class="fas fa-arrow-circle-down"></i></a>
                         </div>
                       </div>
                       <!-- ./col -->
@@ -590,12 +590,12 @@
                           <div class="inner">
                             <h3>{{exported_count.exported_providers}} / {{ providers | length }}</h3>
 
-                            <p>EXPORTED PROVIDERS</p>
+                            <p>{% trans "EXPORTED PROVIDERS" %}</p>
                           </div>
                           <div class="icon">
                             <i class="fa fa-database"></i>
                           </div>
-                          <a href="#providers" class="small-box-footer">View All <i class="fas fa-arrow-circle-down"></i></a>
+                          <a href="#providers" class="small-box-footer">{% trans "View All" %} <i class="fas fa-arrow-circle-down"></i></a>
                         </div>
                       <!-- /.row -->
                     </div><!-- /.container-fluid -->
@@ -618,21 +618,21 @@
             <div class="card">
               <div class="card-body">
                 <p>
-                <strong><i class="fas fa-cog"></i> SCAN OPTIONS</strong>
+                <strong><i class="fas fa-cog"></i> {% trans "SCAN OPTIONS" %}</strong>
                 </p>
-                <p> <a href="{% url 'static_analyzer' checksum=md5 %}?rescan=1" class="btn btn-info" role="button"><i class="fa fa-sync"></i> Rescan</a>
+                <p> <a href="{% url 'static_analyzer' checksum=md5 %}?rescan=1" class="btn btn-info" role="button"><i class="fa fa-sync"></i> {% trans "Rescan" %}</a>
                   {% if app_type in 'so' %}
-                  <a href="{% url "download_binary" checksum=md5 %}" class="btn btn-warning"> <i class="fa fa-download"></i> Download {{ app_type | upper}}</a>
+                  <a href="{% url "download_binary" checksum=md5 %}" class="btn btn-warning"> <i class="fa fa-download"></i> {% trans "Download" %} {{ app_type | upper}}</a>
                   {% endif %}
                   {% if app_type not in 'so' %}
-                  <a id="supbtn" onclick="list_suppressions()" role="button" class="btn btn-primary" data-target="#sup_list" data-toggle="modal" href="#"><i class="fa fa-table" aria-hidden="true"></i> Manage Suppressions</a>
+                  <a id="supbtn" onclick="list_suppressions()" role="button" class="btn btn-primary" data-target="#sup_list" data-toggle="modal" href="#"><i class="fa fa-table" aria-hidden="true"></i> {% trans "Manage Suppressions" %}</a>
                   {% endif %}
                 </p>
                 <p>
                 {% if app_type not in 'jar,aar,so' %}
-                <a onclick="dynamic_loader()" href="{% url 'dynamic_analyzer' checksum=md5 %}" class="btn btn-success" role="button"><i class="fa fa-play-circle"></i> Start Dynamic Analysis</a>
+                <a onclick="dynamic_loader()" href="{% url 'dynamic_analyzer' checksum=md5 %}" class="btn btn-success" role="button"><i class="fa fa-play-circle"></i> {% trans "Start Dynamic Analysis" %}</a>
                 {% endif %}
-                <button type="button" class="btn btn-warning" data-toggle="modal" data-target=".scan-logs-mdl"><i class="fa fa-list" aria-hidden="true"></i> Scan Logs</button>
+                <button type="button" class="btn btn-warning" data-toggle="modal" data-target=".scan-logs-mdl"><i class="fa fa-list" aria-hidden="true"></i> {% trans "Scan Logs" %}</button>
                  </p>
 
               </div>
@@ -643,23 +643,23 @@
               <div class="card">
                 <div class="card-body">
                     <p>
-                    <strong><i class="fas fa-file-code"></i> DECOMPILED CODE</strong>
+                    <strong><i class="fas fa-file-code"></i> {% trans "DECOMPILED CODE" %}</strong>
                   </p>
                   <p>
                     {% if app_type not in 'jar' %}
-                    <a target="_blank" href="{% url "manifest_view" checksum=md5 %}?type={{ app_type }}" role="button" class="btn btn-primary"><i class="fa fa-eye"></i>  View AndroidManifest.xml</a>
+                    <a target="_blank" href="{% url "manifest_view" checksum=md5 %}?type={{ app_type }}" role="button" class="btn btn-primary"><i class="fa fa-eye"></i>  {% trans "View AndroidManifest.xml" %}</a>
                     {% endif %}
-                    <a href="{% url "tree_view" %}?md5={{ md5 }}&amp;type=java" class="btn btn-info" role="button"><i class="fa fa-code"></i> View Source</a>
+                    <a href="{% url "tree_view" %}?md5={{ md5 }}&amp;type=java" class="btn btn-info" role="button"><i class="fa fa-code"></i> {% trans "View Source" %}</a>
                     {% if app_type not in 'jar,aar' %}
-                    <a href="{% url "tree_view" %}?md5={{ md5 }}&amp;type=smali" class="btn btn-info" role="button"><i class="fa fa-code"></i> View Smali</a>
+                    <a href="{% url "tree_view" %}?md5={{ md5 }}&amp;type=smali" class="btn btn-info" role="button"><i class="fa fa-code"></i> {% trans "View Smali" %}</a>
                     {% endif %}
                     </p>
                     <p>
-                    <a href="{% url 'generate_downloads' %}?hash={{ md5 }}&amp;file_type=java" class="btn btn-warning" role="button"> <i class="fa fa-download"></i> Download Java Code</a>
+                    <a href="{% url 'generate_downloads' %}?hash={{ md5 }}&amp;file_type=java" class="btn btn-warning" role="button"> <i class="fa fa-download"></i> {% trans "Download Java Code" %}</a>
                     {% if app_type not in 'jar,aar' %}
-                    <a href="{% url 'generate_downloads' %}?hash={{ md5 }}&amp;file_type=smali" class="btn btn-warning"> <i class="fa fa-download"></i> Download Smali Code</a>
+                    <a href="{% url 'generate_downloads' %}?hash={{ md5 }}&amp;file_type=smali" class="btn btn-warning"> <i class="fa fa-download"></i> {% trans "Download Smali Code" %}</a>
                     {% endif %}
-                    <a href="{% url "download_binary" checksum=md5 %}" class="btn btn-warning"> <i class="fa fa-download"></i> Download {{ app_type | upper}}</a>
+                    <a href="{% url "download_binary" checksum=md5 %}" class="btn btn-warning"> <i class="fa fa-download"></i> {% trans "Download" %} {{ app_type | upper}}</a>
                     
                   </p>
                 </div>
@@ -681,12 +681,12 @@
         <div class="card">
           <div class="card-body">
               <p>
-                <strong><i class="fa fa-certificate"></i> SIGNER CERTIFICATE</strong>
+                <strong><i class="fa fa-certificate"></i> {% trans "SIGNER CERTIFICATE" %}</strong>
             </p>
             {% if certificate_analysis %}
               <pre><code>{{ certificate_analysis.certificate_info }}</code></pre>
            {% else %}
-           Failed to read Code Signing Certificate.
+           {% trans "Failed to read Code Signing Certificate." %}
            {% endif %}
           </div>
         </div><!-- /.card -->
@@ -705,17 +705,17 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fa fa-list"></i> APPLICATION PERMISSIONS</strong>
+             <strong><i class="fa fa-list"></i> {% trans "APPLICATION PERMISSIONS" %}</strong>
              <p>
              <div class="table-responsive">
                   <table id="table_permissions" class="table table-bordered table-hover table-striped">
                       <thead>
                           <tr>
-                              <th>PERMISSION</th>
-                              <th>STATUS</th>
-                              <th>INFO </th>
-                              <th>DESCRIPTION</th>
-                              <th>CODE MAPPINGS</th>
+                              <th>{% trans "PERMISSION" %}</th>
+                              <th>{% trans "STATUS" %}</th>
+                              <th>{% trans "INFO" %}</th>
+                              <th>{% trans "DESCRIPTION" %}</th>
+                              <th>{% trans "CODE MAPPINGS" %}</th>
                           </tr>
                       </thead>
                       <tbody>
@@ -724,15 +724,15 @@
                           <td>{{ perm }}</td>
                           <td>
                           {% if desc.status == 'dangerous' %}
-                            <span class="badge bg-danger">dangerous</span>
+                            <span class="badge bg-danger">{% trans "dangerous" %}</span>
                           {% elif desc.status == 'normal' %}
-                            <span class="badge bg-info">normal</span>
+                            <span class="badge bg-info">{% trans "normal" %}</span>
                           {% elif desc.status == 'signatureOrSystem' %}
-                            <span class="badge bg-warning">SignatureOrSystem</span>
+                            <span class="badge bg-warning">{% trans "SignatureOrSystem" %}</span>
                           {% elif desc.status == 'signature' %}
-                            <span class="badge bg-success">signature</span>
+                            <span class="badge bg-success">{% trans "signature" %}</span>
                           {% elif desc.status == 'unknown' %}
-                            <span class="badge bg-secondary">unknown</span>
+                            <span class="badge bg-secondary">{% trans "unknown" %}</span>
                           {% endif %}
                           </td>
                           <td>{{ desc.info }}</td>
@@ -740,7 +740,7 @@
                           <td>
                             {% if perm in permission_mapping %}
                               <a class="btn btn-primary btn-xs" data-toggle="collapse" href="#collapseperm{{forloop.counter}}" role="button" aria-expanded="false" aria-controls="collapseperm{{forloop.counter}}">
-                                Show Files
+                                {% trans "Show Files" %}
                               </a>
                               <div class="collapse" id="collapseperm{{forloop.counter}}">
                                 {% for k, v in permission_mapping.items %}
@@ -779,14 +779,14 @@
         <div class="card">
           <div class="card-body">
               <p>
-             <strong><i class="fab fa-android"></i> ANDROID API</strong>
+             <strong><i class="fab fa-android"></i> {% trans "ANDROID API" %}</strong>
              </p>
               <div class="table-responsive">
                 <table id="table_so" class="table table-bordered table-hover table-striped">
                    <thead>
                       <tr>
-                        <th>API</th>
-                        <th>FILES</th>
+                        <th>{% trans "API" %}</th>
+                        <th>{% trans "FILES" %}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -797,7 +797,7 @@
                     </td>
                     <td>
                       <a class="btn btn-primary btn-xs" data-toggle="collapse" href="#collapseapi{{forloop.counter}}" role="button" aria-expanded="false" aria-controls="collapseapi{{forloop.counter}}">
-                        Show Files
+                        {% trans "Show Files" %}
                       </a>
                       <div class="collapse" id="collapseapi{{forloop.counter}}">
                         {% for file_path, lines in details.files.items %}
@@ -829,14 +829,14 @@
         <div class="card">
           <div class="card-body">
               <p>
-             <strong><i class="fas fa-clone"></i> BROWSABLE ACTIVITIES</strong>
+             <strong><i class="fas fa-clone"></i> {% trans "BROWSABLE ACTIVITIES" %}</strong>
              </p>
               <div class="table-responsive">
                 <table id="table_browsable" class="table table-bordered table-hover table-striped">
                     <thead>
                           <tr>
-                              <th>ACTIVITY</th>
-                              <th>INTENT</th>   
+                              <th>{% trans "ACTIVITY" %}</th>
+                              <th>{% trans "INTENT" %}</th>   
                           </tr>
                       </thead>
                       <tbody>
@@ -845,46 +845,46 @@
                             <td>{{activity}}</td>
                             <td>
                                    {% if intent_details|key:"schemes" %}
-                                      <strong>Schemes</strong>: 
+                                      <strong>{% trans "Schemes" %}</strong>:
                                       {% for scheme in intent_details|key:"schemes" %}
                                         {{scheme}},
                                       {% endfor %}
                                        <br/>
                                    {% endif %}
                                    {% if intent_details|key:"hosts" %}
-                                      <strong>Hosts:</strong> {% for host in intent_details|key:"hosts" %}
+                                      <strong>{% trans "Hosts" %}:</strong> {% for host in intent_details|key:"hosts" %}
                                         {{host}},
-                                      {% endfor %} 
+                                      {% endfor %}
                                       <br/>
                                    {% endif %}
                                    {% if intent_details|key:"ports" %}
-                                      <strong>Ports:</strong> {% for port in intent_details|key:"ports" %}
+                                      <strong>{% trans "Ports" %}:</strong> {% for port in intent_details|key:"ports" %}
                                         {{port}},
-                                      {% endfor %} 
+                                      {% endfor %}
                                       <br/>
                                    {% endif %}
                                    {% if intent_details|key:"mime_types" %}
-                                      <strong>Mime Types:</strong> {% for mime in intent_details|key:"mime_types" %}
+                                      <strong>{% trans "Mime Types" %}:</strong> {% for mime in intent_details|key:"mime_types" %}
                                         {{mime}},
-                                      {% endfor %} 
+                                      {% endfor %}
                                       <br/>
                                    {% endif %}
                                    {% if intent_details|key:"paths" %}
-                                      <strong>Paths:</strong> {% for path in intent_details|key:"paths" %}
+                                      <strong>{% trans "Paths" %}:</strong> {% for path in intent_details|key:"paths" %}
                                         {{path}},
-                                      {% endfor %} 
+                                      {% endfor %}
                                       <br/>
                                    {% endif %}
                                    {% if intent_details|key:"path_prefixs" %}
-                                      <strong>Path Prefixes:</strong> {% for prefix in intent_details|key:"path_prefixs" %}
+                                      <strong>{% trans "Path Prefixes" %}:</strong> {% for prefix in intent_details|key:"path_prefixs" %}
                                         {{prefix}},
-                                      {% endfor %} 
+                                      {% endfor %}
                                       <br/>
                                    {% endif %}
                                    {% if intent_details|key:"path_patterns" %}
-                                      <strong>Path Patterns:</strong> {% for pattern in intent_details|key:"path_patterns" %}
+                                      <strong>{% trans "Path Patterns" %}:</strong> {% for pattern in intent_details|key:"path_patterns" %}
                                         {{pattern}},
-                                      {% endfor %} 
+                                      {% endfor %}
                                       <br/>
                                    {% endif %}
                               {% endfor %}
@@ -909,21 +909,21 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fas fa-lock"></i> NETWORK SECURITY</strong>
+             <strong><i class="fas fa-lock"></i> {% trans "NETWORK SECURITY" %}</strong>
              </p>
               <div class="table-responsive">
                 {% if network_security and 'network_summary' in network_security and network_security.network_summary|length > 0  %}
                   <div class="row">
                     <div class="col-sm-3 col-6">
                     <div class="description-block border-right">
-                    <span class="text-danger">HIGH</span>
+                    <span class="text-danger">{% trans "HIGH" %}</span>
                     <h5 class="description-header">{{ network_security.network_summary.high }}</h5>
                     </div>
                     </div>
                     
                     <div class="col-sm-3 col-6">
                     <div class="description-block border-right">
-                    <span class="text-warning"></i> WARNING</span>
+                    <span class="text-warning"></i> {% trans "WARNING" %}</span>
                     <h5 class="description-header">{{ network_security.network_summary.warning }}</h5>
                     </div>
                     
@@ -931,7 +931,7 @@
                     
                     <div class="col-sm-3 col-6">
                     <div class="description-block border-right">
-                    <span class="text-info">INFO</span>
+                    <span class="text-info">{% trans "INFO" %}</span>
                     <h5 class="description-header">{{ network_security.network_summary.info }}</h5>
                     </div>
                     
@@ -939,7 +939,7 @@
 
                     <div class="col-sm-3 col-6">
                       <div class="description-block">
-                      <span class="text-success">SECURE</span>
+                      <span class="text-success">{% trans "SECURE" %}</span>
                       <h5 class="description-header">{{ network_security.network_summary.secure }}</h5>
                       </div>
                       
@@ -951,10 +951,10 @@
                 <table id="table_network" class="table table-bordered table-hover table-striped">
                       <thead>
                       <tr>
-                          <th>NO</th>
-                          <th>SCOPE</th>
-                          <th>SEVERITY</th>
-                          <th>DESCRIPTION</th>
+                          <th>{% trans "NO" %}</th>
+                          <th>{% trans "SCOPE" %}</th>
+                          <th>{% trans "SEVERITY" %}</th>
+                          <th>{% trans "DESCRIPTION" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -969,13 +969,13 @@
                         </td>
                         <td>
                           {% if item.severity == "high" %}
-                            <span class="badge bg-danger">high</span>
+                            <span class="badge bg-danger">{% trans "high" %}</span>
                           {% elif item.severity == "secure" %}
-                            <span class="badge bg-success">secure</span>
+                            <span class="badge bg-success">{% trans "secure" %}</span>
                           {% elif item.severity == "info" %}
-                            <span class="badge bg-info">info</span>
+                            <span class="badge bg-info">{% trans "info" %}</span>
                           {% elif item.severity == "warning" %}
-                            <span class="badge bg-warning">warning</span>
+                            <span class="badge bg-warning">{% trans "warning" %}</span>
                           {% endif %}
                         </td>
                         <td>
@@ -1007,21 +1007,21 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fa fa-id-card"></i> CERTIFICATE ANALYSIS</strong>
+             <strong><i class="fa fa-id-card"></i> {% trans "CERTIFICATE ANALYSIS" %}</strong>
              </p>
               <div class="table-responsive">
                 {% if certificate_analysis and 'certificate_summary' in certificate_analysis and certificate_analysis.certificate_summary|length > 0  %}
                 <div class="row">
                   <div class="col-sm-3 col-6">
                   <div class="description-block border-right">
-                  <span class="text-danger">HIGH</span>
+                  <span class="text-danger">{% trans "HIGH" %}</span>
                   <h5 class="description-header">{{ certificate_analysis.certificate_summary.high }}</h5>
                   </div>
                   </div>
                   
                   <div class="col-sm-3 col-6">
                   <div class="description-block border-right">
-                  <span class="text-warning"></i> WARNING</span>
+                  <span class="text-warning"></i> {% trans "WARNING" %}</span>
                   <h5 class="description-header">{{ certificate_analysis.certificate_summary.warning }}</h5>
                   </div>
                   
@@ -1029,7 +1029,7 @@
                   
                   <div class="col-sm-3 col-6">
                   <div class="description-block">
-                  <span class="text-info">INFO</span>
+                  <span class="text-info">{% trans "INFO" %}</span>
                   <h5 class="description-header">{{ certificate_analysis.certificate_summary.info }}</h5>
                   </div>
                   
@@ -1040,9 +1040,9 @@
                 <table id="table_cert" class="table table-bordered table-hover table-striped">
                   <thead>
                       <tr>
-                          <th>TITLE</th>
-                          <th>SEVERITY</th>
-                          <th>DESCRIPTION</th>
+                          <th>{% trans "TITLE" %}</th>
+                          <th>{% trans "SEVERITY" %}</th>
+                          <th>{% trans "DESCRIPTION" %}</th>
                       </tr>
                   </thead>
                   <tbody>
@@ -1052,13 +1052,13 @@
                       <td>{{ find.2 }}</td>
                       <td>
                       {% if find.0 == 'high' %}
-                        <span class="badge bg-danger">high</span>
+                        <span class="badge bg-danger">{% trans "high" %}</span>
                       {% elif find.0  == 'secure' %}
-                        <span class="badge bg-success">secure</span>
+                        <span class="badge bg-success">{% trans "secure" %}</span>
                       {% elif find.0  == 'warning' %}
-                        <span class="badge bg-warning">warning</span>
+                        <span class="badge bg-warning">{% trans "warning" %}</span>
                       {% elif find.0  == 'info' %}
-                        <span class="badge bg-info">info</span>
+                        <span class="badge bg-info">{% trans "info" %}</span>
                       {% endif %}
                       </td>
                       <td>{{ find.1 }}</td>
@@ -1085,21 +1085,21 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fas fa-search"></i> MANIFEST ANALYSIS</strong>
+             <strong><i class="fas fa-search"></i> {% trans "MANIFEST ANALYSIS" %}</strong>
              </p>
               <div class="table-responsive">
                 {% if manifest_analysis and 'manifest_summary' in manifest_analysis and manifest_analysis.manifest_summary|length > 0%}
                   <div class="row">
                     <div class="col-sm-3 col-6">
                     <div class="description-block border-right">
-                    <span class="text-danger">HIGH</span>
+                    <span class="text-danger">{% trans "HIGH" %}</span>
                     <h5 class="description-header">{{ manifest_analysis.manifest_summary.high }}</h5>
                     </div>
                     </div>
                     
                     <div class="col-sm-3 col-6">
                     <div class="description-block border-right">
-                    <span class="text-warning"></i> WARNING</span>
+                    <span class="text-warning"></i> {% trans "WARNING" %}</span>
                     <h5 class="description-header">{{ manifest_analysis.manifest_summary.warning }}</h5>
                     </div>
                     
@@ -1107,7 +1107,7 @@
                     
                     <div class="col-sm-3 col-6">
                     <div class="description-block border-right">
-                    <span class="text-info">INFO</span>
+                    <span class="text-info">{% trans "INFO" %}</span>
                     <h5 class="description-header">{{ manifest_analysis.manifest_summary.info }}</h5>
                     </div>
                     
@@ -1115,7 +1115,7 @@
 
                     <div class="col-sm-3 col-6">
                       <div class="description-block">
-                      <span class="text-disabled">SUPPRESSED</span>
+                      <span class="text-disabled">{% trans "SUPPRESSED" %}</span>
                       <h5 class="description-header">{{ manifest_analysis.manifest_summary.suppressed }}</h5>
                       </div>
                       
@@ -1127,11 +1127,11 @@
                 <table id="table_manifest" class="table table-bordered table-hover table-striped">
                       <thead>
                       <tr>
-                          <th>NO</th>
-                          <th>ISSUE</th>
-                          <th>SEVERITY</th>
-                          <th>DESCRIPTION</th>
-                          <th>OPTIONS</th>
+                          <th>{% trans "NO" %}</th>
+                          <th>{% trans "ISSUE" %}</th>
+                          <th>{% trans "SEVERITY" %}</th>
+                          <th>{% trans "DESCRIPTION" %}</th>
+                          <th>{% trans "OPTIONS" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1145,11 +1145,11 @@
                         <td>
 
                           {% if item|key:"severity" == "high" %}
-                            <span class="badge bg-danger">high</span>
+                            <span class="badge bg-danger">{% trans "high" %}</span>
                           {% elif item|key:"severity" == "info" %}
-                            <span class="badge bg-info">info</span>
+                            <span class="badge bg-info">{% trans "info" %}</span>
                           {% elif item|key:"severity" == "warning" %}
-                            <span class="badge bg-warning">warning</span>
+                            <span class="badge bg-warning">{% trans "warning" %}</span>
                           {% endif %}
                          
                         </td>
@@ -1191,21 +1191,21 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fas fa-code"></i> CODE ANALYSIS</strong>
+             <strong><i class="fas fa-code"></i> {% trans "CODE ANALYSIS" %}</strong>
              </p>
               <div class="table-responsive">
                 {% if code_analysis and 'summary' in code_analysis and code_analysis.summary|length > 0  %}
             <div class="row">
               <div class="col-sm-2 col-6">
               <div class="description-block border-right">
-              <span class="text-danger">HIGH</span>
+              <span class="text-danger">{% trans "HIGH" %}</span>
               <h5 class="description-header">{{ code_analysis.summary.high }}</h5>
               </div>
               </div>
               
               <div class="col-sm-2 col-6">
               <div class="description-block border-right">
-              <span class="text-warning"></i> WARNING</span>
+              <span class="text-warning"></i> {% trans "WARNING" %}</span>
               <h5 class="description-header">{{ code_analysis.summary.warning }}</h5>
               </div>
               
@@ -1213,7 +1213,7 @@
               
               <div class="col-sm-2 col-6">
               <div class="description-block border-right">
-              <span class="text-info">INFO</span>
+              <span class="text-info">{% trans "INFO" %}</span>
               <h5 class="description-header">{{ code_analysis.summary.info }}</h5>
               </div>
               
@@ -1221,7 +1221,7 @@
               
               <div class="col-sm-2 col-6">
                 <div class="description-block border-right">
-                <span class="text-success">SECURE</span>
+                <span class="text-success">{% trans "SECURE" %}</span>
                 <h5 class="description-header">{{ code_analysis.summary.secure }}</h5>
                 </div>
                 
@@ -1229,7 +1229,7 @@
 
               <div class="col-sm-2 col-6">
                 <div class="description-block">
-                <span class="text-disabled">SUPPRESSED</span>
+                <span class="text-disabled">{% trans "SUPPRESSED" %}</span>
                 <h5 class="description-header">{{ code_analysis.summary.suppressed }}</h5>
                 </div>
                 
@@ -1241,12 +1241,12 @@
                 <table id="table_code" class="table table-bordered table-hover table-striped">
                     <thead>
                     <tr>
-                      <th>NO</th>
-                      <th>ISSUE</th>
-                      <th>SEVERITY</th>
-                      <th>STANDARDS</th>
-                      <th>FILES</th>
-                      <th>OPTIONS</th>
+                      <th>{% trans "NO" %}</th>
+                      <th>{% trans "ISSUE" %}</th>
+                      <th>{% trans "SEVERITY" %}</th>
+                      <th>{% trans "STANDARDS" %}</th>
+                      <th>{% trans "FILES" %}</th>
+                      <th>{% trans "OPTIONS" %}</th>
                   </tr>
                     </thead>
                       <tbody>
@@ -1263,13 +1263,13 @@
                   </td>
                   <td>
                     {% if details.metadata.severity == "high" %}
-                      <span class="badge bg-danger">high</span>
+                      <span class="badge bg-danger">{% trans "high" %}</span>
                       {% elif details.metadata.severity == "good" %}
-                      <span class="badge bg-success">secure</span>
+                      <span class="badge bg-success">{% trans "secure" %}</span>
                       {% elif details.metadata.severity == "warning" %}
-                      <span class="badge bg-warning">warning</span>
+                      <span class="badge bg-warning">{% trans "warning" %}</span>
                       {% elif details.metadata.severity == "info" %}
-                      <span class="badge bg-info">info</span>
+                      <span class="badge bg-info">{% trans "info" %}</span>
                       {% endif %}
                   </td>
                   <td>
@@ -1301,7 +1301,7 @@
                       {% endfor %}
                     {% else %}
                       <a class="btn btn-primary btn-xs" data-toggle="collapse" href="#collapsecode{{forloop.counter}}" role="button" aria-expanded="false" aria-controls="collapsecode{{forloop.counter}}">
-                        Show Files
+                        {% trans "Show Files" %}
                       </a>
                       <div class="collapse" id="collapsecode{{forloop.counter}}">
                         {% for file_path, lines in details.files.items %}
@@ -1352,29 +1352,29 @@
         <div class="card">
           <div class="card-body">
               <p>
-             <strong><i class="fa fa-flag"></i> SHARED LIBRARY BINARY ANALYSIS</strong>
+             <strong><i class="fa fa-flag"></i> {% trans "SHARED LIBRARY BINARY ANALYSIS" %}</strong>
              </p>
               <div class="table-responsive">
               <table id="table_binary" class="table table-bordered table-hover table-striped">
                   <thead>
                       <tr>
                          {% if app_type not in 'so' %}
-                          <th>NO</th>
-                          <th>SHARED OBJECT</th>
+                          <th>{% trans "NO" %}</th>
+                          <th>{% trans "SHARED OBJECT" %}</th>
                          {% endif %}
-                          <th>NX</th>
-                          <th>PIE</th>
-                          <th>STACK CANARY</th>
-                          <th>RELRO</th>
-                          <th>RPATH</th>
-                          <th>RUNPATH</th>
-                          <th>FORTIFY</th>
-                          <th>SYMBOLS STRIPPED</th>
+                          <th>{% trans "NX" %}</th>
+                          <th>{% trans "PIE" %}</th>
+                          <th>{% trans "STACK CANARY" %}</th>
+                          <th>{% trans "RELRO" %}</th>
+                          <th>{% trans "RPATH" %}</th>
+                          <th>{% trans "RUNPATH" %}</th>
+                          <th>{% trans "FORTIFY" %}</th>
+                          <th>{% trans "SYMBOLS STRIPPED" %}</th>
                       </tr>
                   </thead>
                   <tbody>
             {% if not binary_analysis %}
-              No Shared Objects found.
+              {% trans "No Shared Objects found." %}
             {% endif %}
              {% for so in binary_analysis %}
              <tr>
@@ -1386,35 +1386,35 @@
               {% endif %}
               <td><b>{{so.nx.is_nx}}</b>
                 <br/>
-                <span class="badge bg-{% if so.nx.severity == 'high' %}danger{% elif so.nx.severity == 'warning' %}warning{% else %}info{% endif %}">{{so.nx.severity}}</span>
+                <span class="badge bg-{% if so.nx.severity == 'high' %}danger{% elif so.nx.severity == 'warning' %}warning{% else %}info{% endif %}">{% trans so.nx.severity %}</span>
                 <br/>{{so.nx.description}}</td>
               <td><b>{{so.pie.is_pie}}</b>
                   <br/>
-                  <span class="badge bg-{% if so.pie.severity == 'high' %}danger{% elif so.pie.severity == 'warning' %}warning{% else %}info{% endif %}">{{so.pie.severity}}</span>
+                  <span class="badge bg-{% if so.pie.severity == 'high' %}danger{% elif so.pie.severity == 'warning' %}warning{% else %}info{% endif %}">{% trans so.pie.severity %}</span>
                   <br/>{{so.pie.description}}</td>
               <td><b>{{so.stack_canary.has_canary}}</b>
                   <br/>
-                  <span class="badge bg-{% if so.stack_canary.severity == 'high' %}danger{% elif so.stack_canary.severity == 'warning' %}warning{% else %}info{% endif %}">{{so.stack_canary.severity}}</span>
+                  <span class="badge bg-{% if so.stack_canary.severity == 'high' %}danger{% elif so.stack_canary.severity == 'warning' %}warning{% else %}info{% endif %}">{% trans so.stack_canary.severity %}</span>
                   <br/>{{so.stack_canary.description}}</td>
               <td><b>{{so.relocation_readonly.relro}}</b>
                 <br/>
-                <span class="badge bg-{% if so.relocation_readonly.severity == 'high' %}danger{% elif so.relocation_readonly.severity == 'warning' %}warning{% else %}info{% endif %}">{{so.relocation_readonly.severity}}</span>
+                <span class="badge bg-{% if so.relocation_readonly.severity == 'high' %}danger{% elif so.relocation_readonly.severity == 'warning' %}warning{% else %}info{% endif %}">{% trans so.relocation_readonly.severity %}</span>
                 <br/>{{so.relocation_readonly.description}}</td>
               <td><b>{{so.rpath.rpath}}</b>
                 <br/>
-                <span class="badge bg-{% if so.rpath.severity == 'high' %}danger{% elif so.rpath.severity == 'warning' %}warning{% else %}info{% endif %}">{{so.rpath.severity}}</span>
+                <span class="badge bg-{% if so.rpath.severity == 'high' %}danger{% elif so.rpath.severity == 'warning' %}warning{% else %}info{% endif %}">{% trans so.rpath.severity %}</span>
                 <br/>{{so.rpath.description}}</td>
               <td><b>{{so.runpath.runpath}}</b>
                 <br/>
-                <span class="badge bg-{% if so.runpath.severity == 'high' %}danger{% elif so.runpath.severity == 'warning' %}warning{% else %}info{% endif %}">{{so.runpath.severity}}</span>
+                <span class="badge bg-{% if so.runpath.severity == 'high' %}danger{% elif so.runpath.severity == 'warning' %}warning{% else %}info{% endif %}">{% trans so.runpath.severity %}</span>
                 <br/>{{so.runpath.description}}</td>
               <td><b>{{so.fortify.is_fortified}}</b>
                 <br/>
-                <span class="badge bg-{% if so.fortify.severity == 'high' %}danger{% elif so.fortify.severity == 'warning' %}warning{% else %}info{% endif %}">{{so.fortify.severity}}</span>
+                <span class="badge bg-{% if so.fortify.severity == 'high' %}danger{% elif so.fortify.severity == 'warning' %}warning{% else %}info{% endif %}">{% trans so.fortify.severity %}</span>
                 <br/>{{so.fortify.description}}</td>
               <td><b>{{so.symbol.is_stripped}}</b>
                 <br/>
-                <span class="badge bg-{% if so.symbol.severity == 'high' %}danger{% elif so.symbol.severity == 'warning' %}warning{% else %}info{% endif %}">{{so.symbol.severity}}</span>
+                <span class="badge bg-{% if so.symbol.severity == 'high' %}danger{% elif so.symbol.severity == 'warning' %}warning{% else %}info{% endif %}">{% trans so.symbol.severity %}</span>
                 <br/>{{so.symbol.description}}</td>
             </tr>
              {% endfor %}
@@ -1439,17 +1439,17 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fa fa-id-badge"></i> NIAP ANALYSIS v1.3</strong>
+             <strong><i class="fa fa-id-badge"></i> {% trans "NIAP ANALYSIS v1.3" %}</strong>
              </p>
               <div class="table-responsive">
                 <table id="table_file" class="table table-bordered table-hover table-striped">
                     <thead>
                         <tr>
-                            <th>NO</th>
-                            <th>IDENTIFIER</th>
-                            <th>REQUIREMENT</th>
-                            <th>FEATURE</th>
-                            <th>DESCRIPTION</th>
+                            <th>{% trans "NO" %}</th>
+                            <th>{% trans "IDENTIFIER" %}</th>
+                            <th>{% trans "REQUIREMENT" %}</th>
+                            <th>{% trans "FEATURE" %}</th>
+                            <th>{% trans "DESCRIPTION" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1489,15 +1489,15 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fa fa-file"></i> FILE ANALYSIS</strong>
+             <strong><i class="fa fa-file"></i> {% trans "FILE ANALYSIS" %}</strong>
              </p>
               <div class="table-responsive">
                 <table id="table_file" class="table table-bordered table-hover table-striped">
                     <thead>
                         <tr>
-                            <th>NO</th>
-                            <th>ISSUE</th>
-                            <th>FILES</th>
+                            <th>{% trans "NO" %}</th>
+                            <th>{% trans "ISSUE" %}</th>
+                            <th>{% trans "FILES" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1534,15 +1534,15 @@
          <div class="card">
            <div class="card-body">
              <p>
-              <strong><i class="fas fa-database"></i> FIREBASE DATABASE ANALYSIS</strong>
+              <strong><i class="fas fa-database"></i> {% trans "FIREBASE DATABASE ANALYSIS" %}</strong>
               </p>
                <div class="table-responsive">
               <table id="table_firebase" class="table table-bordered table-hover table-striped">
                 <thead>
                   <tr>
-                      <th>TITLE</th>
-                      <th>SEVERITY</th>
-                      <th>DESCRIPTION</th>
+                      <th>{% trans "TITLE" %}</th>
+                      <th>{% trans "SEVERITY" %}</th>
+                      <th>{% trans "DESCRIPTION" %}</th>
                   </tr>
               </thead>
               <tbody>
@@ -1551,13 +1551,13 @@
                   <td>{{ find.title }}</td>
                   <td>
                   {% if find.severity == 'high' %}
-                    <span class="badge bg-danger">high</span>
+                    <span class="badge bg-danger">{% trans "high" %}</span>
                   {% elif find.severity  == 'secure' %}
-                    <span class="badge bg-success">secure</span>
+                    <span class="badge bg-success">{% trans "secure" %}</span>
                   {% elif find.severity  == 'warning' %}
-                    <span class="badge bg-warning">warning</span>
+                    <span class="badge bg-warning">{% trans "warning" %}</span>
                   {% elif find.severity  == 'info' %}
-                    <span class="badge bg-info">info</span>
+                    <span class="badge bg-info">{% trans "info" %}</span>
                   {% endif %}
                   </td>
                   <td>{{ find.description }}</td>
@@ -1583,7 +1583,7 @@
          <div class="card">
            <div class="card-body">
              <p>
-              <strong><i class="fa fa-ban"></i> MALWARE LOOKUP</strong>
+              <strong><i class="fa fa-ban"></i> {% trans "MALWARE LOOKUP" %}</strong>
               </p>
                 <div class="table-responsive">
                <div class="row">
@@ -1632,14 +1632,14 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fas fa-fingerprint"></i> APKiD ANALYSIS</strong>
+             <strong><i class="fas fa-fingerprint"></i> {% trans "APKiD ANALYSIS" %}</strong>
              </p>
               <div class="table-responsive">
                 <table id="table_apkid" class="table table-bordered table-hover table-striped">
                   <thead>
                       <tr>
-                          <th>DEX</th>
-                          <th>DETECTIONS</th>
+                          <th>{% trans "DEX" %}</th>
+                          <th>{% trans "DETECTIONS" %}</th>
                       </tr>
                   </thead>
                   <tbody>
@@ -1653,8 +1653,8 @@
                             <table class="table table-bordered table-hover table-striped">
                               <thead>
                                   <tr>
-                                      <th>FINDINGS</th>
-                                      <th>DETAILS</th>
+                                      <th>{% trans "FINDINGS" %}</th>
+                                      <th>{% trans "DETAILS" %}</th>
                                   </tr>
                               </thead>
                             <tbody>
@@ -1662,25 +1662,25 @@
                             <tr>
                               <td>
                                {% if detail == "anti_vm" %}
-                               <span class="badge bg-warning">Anti-VM Code</span>
+                               <span class="badge bg-warning">{% trans "Anti-VM Code" %}</span>
                                {% elif detail == "anti_disassembly" %}
-                               <span class="badge bg-warning">Anti Disassembly Code</span>
+                               <span class="badge bg-warning">{% trans "Anti Disassembly Code" %}</span>
                                {% elif detail == "anti_debug" %}
-                               <span class="badge bg-warning">Anti Debug Code</span>
+                               <span class="badge bg-warning">{% trans "Anti Debug Code" %}</span>
                                {% elif detail == "compiler" %}
-                               <span class="badge bg-info">Compiler</span>
+                               <span class="badge bg-info">{% trans "Compiler" %}</span>
                                {% elif detail == "abnormal" %}
-                               <span class="badge bg-warning">Abnormal Code</span>
+                               <span class="badge bg-warning">{% trans "Abnormal Code" %}</span>
                                {% elif detail == "obfuscator" %}
-                               <span class="badge bg-warning">Obfuscator</span>
+                               <span class="badge bg-warning">{% trans "Obfuscator" %}</span>
                                {% elif detail == "protector" %}
-                               <span class="badge bg-info">Protector</span>
+                               <span class="badge bg-info">{% trans "Protector" %}</span>
                                {% elif detail == "packer" %}
-                               <span class="badge bg-danger">Packer Found</span>
+                               <span class="badge bg-danger">{% trans "Packer Found" %}</span>
                                {% elif detail == "dropper" %}
-                               <span class="badge bg-danger">Dropper Found</span>
+                               <span class="badge bg-danger">{% trans "Dropper Found" %}</span>
                                {% elif detail == "manipulator" %}
-                               <span class="badge bg-warning">Manipulator Found</span>
+                               <span class="badge bg-warning">{% trans "Manipulator Found" %}</span>
                                {% else %}
                                <span class="badge bg-info">{{detail}}</span>
                                {% endif %}
@@ -1695,7 +1695,7 @@
                         </tr>
                          {% endfor %}
                       {% else %}
-                      <p align="center"><strong>APKiD not enabled.</strong></p>
+                      <p align="center"><strong>{% trans "APKiD not enabled." %}</strong></p>
                       {% endif %}
                     </tbody>
                             
@@ -1717,17 +1717,17 @@
           <div class="card">
             <div class="card-body">
               <p>
-               <strong><i class="fas fa-sitemap"></i> BEHAVIOUR ANALYSIS</strong>
+               <strong><i class="fas fa-sitemap"></i> {% trans "BEHAVIOUR ANALYSIS" %}</strong>
                </p>
                <div class="table-responsive">
 
                 <table id="table_code" class="table table-bordered table-hover table-striped">
                   <thead>
                   <tr>
-                    <th>RULE ID</th>
-                    <th>BEHAVIOUR</th>
-                    <th>LABEL</th>
-                    <th>FILES</th>
+                    <th>{% trans "RULE ID" %}</th>
+                    <th>{% trans "BEHAVIOUR" %}</th>
+                    <th>{% trans "LABEL" %}</th>
+                    <th>{% trans "FILES" %}</th>
                 </tr>
                   </thead>
                     <tbody>
@@ -1737,8 +1737,8 @@
                 <td>
                   {{ details.metadata.description }}
                 </td>
-                <td> {% for lbl in details.metadata.label %} 
-                  <span class="badge bg-warning">{{ lbl }}</span>
+                <td> {% for lbl in details.metadata.label %}
+                  <span class="badge bg-warning">{% trans lbl %}</span>
                 {% endfor %}
                 </td>
                 <td>
@@ -1751,7 +1751,7 @@
                     {% endfor %}
                   {% else %}
                     <a class="btn btn-primary btn-xs" data-toggle="collapse" href="#collapsebehaviour{{forloop.counter}}" role="button" aria-expanded="false" aria-controls="collapsebehaviour{{forloop.counter}}">
-                      Show Files
+                      {% trans "Show Files" %}
                     </a>
                     <div class="collapse" id="collapsebehaviour{{forloop.counter}}">
                       {% for file_path, lines in details.files.items %}
@@ -1786,19 +1786,19 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fas fa-spider"></i> VIRUSTOTAL SCAN</strong>
+             <strong><i class="fas fa-spider"></i> {% trans "VIRUSTOTAL SCAN" %}</strong>
              </p>
                <div class="table-responsive">
                  {% if virus_total.items|length < 9 %} {% comment %} Basic check to determine if the response is a msg or a result {% endcomment %}
                     <p align="left">&nbsp;&nbsp;<strong>{{ virus_total.verbose_msg }}</strong></p>
                  {% else %}
-                    <p align="left">&nbsp;&nbsp;<strong> {{ virus_total.positives }} / {{ virus_total.total }}&nbsp; AVs found this file Malicious! </strong> &nbsp;&nbsp;<a href="{{ virus_total.permalink }}" target="_blank" rel="noopener"><i class="fas fa-th-list"></i> Full Report</a></p>
+                    <p align="left">&nbsp;&nbsp;<strong>{% blocktrans trimmed with positives=virus_total.positives total=virus_total.total %}{{ positives }} / {{ total }} AVs found this file Malicious!{% endblocktrans %}</strong> &nbsp;&nbsp;<a href="{{ virus_total.permalink }}" target="_blank" rel="noopener"><i class="fas fa-th-list"></i> {% trans "Full Report" %}</a></p>
                     {% if virus_total.positives > 0 %}
                         <table id="table_vt" class="table table-bordered table-hover table-striped">
                             <thead>
                                 <tr>
-                                    <th>AV</th>
-                                    <th>DETECTION</th>
+                                    <th>{% trans "AV" %}</th>
+                                    <th>{% trans "DETECTION" %}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1836,7 +1836,7 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fa fa-braille"></i> ABUSED PERMISSIONS</strong>
+             <strong><i class="fa fa-braille"></i> {% trans "ABUSED PERMISSIONS" %}</strong>
              </p>
               <div class="table-responsive">
                 
@@ -1846,7 +1846,7 @@
                   <div class="row">
                     <div class="col-sm">
                 <div class="progress-group">
-                  <strong>Top Malware Permissions</strong>
+                  <strong>{% trans "Top Malware Permissions" %}</strong>
                   <span class="float-right"><b>{{ malware_permissions.top_malware_permissions | length}}</b>/{{malware_permissions.total_malware_permissions}}</span>
                   <div class="progress progress-sm">
                   <div class="progress-bar bg-danger" aria-valuemin="0" style="width: {% widthratio malware_permissions.top_malware_permissions|length malware_permissions.total_malware_permissions 100 %}%;" aria-valuenow="{{ malware_permissions.top_malware_permissions | length}}" aria-valuemax="{{malware_permissions.total_malware_permissions}}"></div>
@@ -1858,7 +1858,7 @@
               </div>
               <div class="col-sm">
                 <div class="progress-group">
-                  <strong>Other Common Permissions</strong>
+                  <strong>{% trans "Other Common Permissions" %}</strong>
                   <span class="float-right"><b>{{ malware_permissions.other_abused_permissions | length}}</b>/{{ malware_permissions.total_other_permissions}}</span>
                   <div class="progress progress-sm">
                   <div class="progress-bar bg-warning" aria-valuemin="0" style="width: {% widthratio malware_permissions.other_abused_permissions|length malware_permissions.total_other_permissions 100 %}%;" aria-valuenow="{{ malware_permissions.other_abused_permissions | length}}" aria-valuemax="{{ malware_permissions.total_other_permissions}}"></div>
@@ -1872,9 +1872,9 @@
                 </div>
                 <hr>
                 <p>
-                  <strong>Malware Permissions</strong> are the top permissions that are widely abused by known malware. 
+                  {% blocktrans trimmed %}<strong>Malware Permissions</strong> are the top permissions that are widely abused by known malware.{% endblocktrans %}
                   <br/>
-                  <strong>Other Common Permissions</strong> are permissions that are commonly abused by known malware. 
+                  {% blocktrans trimmed %}<strong>Other Common Permissions</strong> are permissions that are commonly abused by known malware.{% endblocktrans %}
                 </p>
                  {% endif %}
             </div>
@@ -1901,7 +1901,7 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fas fa-globe-asia"></i> SERVER LOCATIONS</strong>
+             <strong><i class="fas fa-globe-asia"></i> {% trans "SERVER LOCATIONS" %}</strong>
              </p>
               <div class="table-responsive">
                 <div id="chartdiv"></div>
@@ -1910,12 +1910,12 @@
 
     <div class="table-responsive">
       {% if domains %}
-      <p></br>This app may communicate with the following OFAC sanctioned list of countries.</p>
+      <p></br>{% trans "This app may communicate with the following OFAC sanctioned list of countries." %}</p>
      <table id="table_ofac" class="table table-bordered table-hover table-striped">
           <thead>
           <tr>
-             <th>DOMAIN</th>
-             <th>COUNTRY/REGION</th>
+             <th>{% trans "DOMAIN" %}</th>
+             <th>{% trans "COUNTRY/REGION" %}</th>
           </tr>
          </thead>
          <tbody>
@@ -1923,10 +1923,10 @@
          {% if details|key:"ofac" == True %}
           <tr><td>{{domain}}</td>
           <td>
-            <strong>IP: </strong>{{details|key:"geolocation"|key:"ip"}}  <br/>
-            <strong>Country: </strong>{{details|key:"geolocation"|key:"country_long"}} <br/>
-            <strong>Region: </strong>{{details|key:"geolocation"|key:"region"}} <br/>
-            <strong>City: </strong>{{details|key:"geolocation"|key:"city"}} <br/>
+            <strong>{% trans "IP" %}: </strong>{{details|key:"geolocation"|key:"ip"}}  <br/>
+            <strong>{% trans "Country" %}: </strong>{{details|key:"geolocation"|key:"country_long"}} <br/>
+            <strong>{% trans "Region" %}: </strong>{{details|key:"geolocation"|key:"region"}} <br/>
+            <strong>{% trans "City" %}: </strong>{{details|key:"geolocation"|key:"city"}} <br/>
           </td>
           </tr>
           {% endif %}
@@ -1953,16 +1953,16 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fab fa-searchengin"></i> DOMAIN MALWARE CHECK</strong>
+             <strong><i class="fab fa-searchengin"></i> {% trans "DOMAIN MALWARE CHECK" %}</strong>
              </p>
               <div class="table-responsive">
               {% if domains %} 
              <table id="table_malware" class="table table-bordered table-hover table-striped">
                   <thead>
                   <tr>
-                     <th>DOMAIN</th>
-                     <th>STATUS</th>
-                     <th>GEOLOCATION</th>
+                     <th>{% trans "DOMAIN" %}</th>
+                     <th>{% trans "STATUS" %}</th>
+                     <th>{% trans "GEOLOCATION" %}</th>
                   </tr>
                  </thead>
                  <tbody>
@@ -1973,7 +1973,7 @@
                     <span class="badge bg-danger">malware</span><br/>
                       <pre>
                       <strong>URL: </strong>{{details|key:"domain_or_url"}}
-                      <strong>IP: </strong><span class="badge bg-danger">{{details|key:"ip"}}</span>
+                      <strong>{% trans "IP" %}: </strong><span class="badge bg-danger">{{details|key:"ip"}}</span>
                       <strong>Description: </strong>{{details|key:"desc"}}
                       </pre>
                   {% else %}
@@ -1982,15 +1982,15 @@
                   </td>
                   <td>
                     {% if details|key:"geolocation" %}
-                      <strong>IP: </strong>{{details|key:"geolocation"|key:"ip"}}  <br/>
-                      <strong>Country: </strong>{{details|key:"geolocation"|key:"country_long"}} <br/>
-                      <strong>Region: </strong>{{details|key:"geolocation"|key:"region"}} <br/>
-                      <strong>City: </strong>{{details|key:"geolocation"|key:"city"}} <br/>
-                      <strong>Latitude: </strong>{{details|key:"geolocation"|key:"latitude"}} <br/>
-                      <strong>Longitude: </strong>{{details|key:"geolocation"|key:"longitude"}} <br/>
-                      <strong>View: <a target="_blank" href="http://maps.google.com/maps?q={{details|key:"geolocation"|key:"latitude"}},{{details|key:"geolocation"|key:"longitude"}}">Google Map</a>
+                      <strong>{% trans "IP" %}: </strong>{{details|key:"geolocation"|key:"ip"}}  <br/>
+                      <strong>{% trans "Country" %}: </strong>{{details|key:"geolocation"|key:"country_long"}} <br/>
+                      <strong>{% trans "Region" %}: </strong>{{details|key:"geolocation"|key:"region"}} <br/>
+                      <strong>{% trans "City" %}: </strong>{{details|key:"geolocation"|key:"city"}} <br/>
+                      <strong>{% trans "Latitude" %}: </strong>{{details|key:"geolocation"|key:"latitude"}} <br/>
+                      <strong>{% trans "Longitude" %}: </strong>{{details|key:"geolocation"|key:"longitude"}} <br/>
+                      <strong>{% trans "View" %}: <a target="_blank" href="http://maps.google.com/maps?q={{details|key:"geolocation"|key:"latitude"}},{{details|key:"geolocation"|key:"longitude"}}">{% trans "Google Map" %}</a>
                     {% else %}
-                    No Geolocation information available.
+                    {% trans "No Geolocation information available." %}
                     {% endif %}
                   </td>
                   </tr>
@@ -2022,8 +2022,8 @@
              <table id="table_urls" class="table table-bordered table-hover table-striped">
                   <thead>
                   <tr>
-                     <th>URL</th>
-                     <th>FILE</th>
+                     <th>{% trans "URL" %}</th>
+                     <th>{% trans "FILE" %}</th>
                   </tr>
                  </thead>
                  <tbody>
@@ -2060,15 +2060,15 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-envelope"></i> EMAILS</strong>
+             <strong><i class="fas fa-envelope"></i> {% trans "EMAILS" %}</strong>
              </p>
               <div class="table-responsive">
                 {% if emails %} 
              <table id="table_emails" class="table table-bordered table-hover table-striped">
                   <thead>
                   <tr>
-                     <th>EMAIL</th>
-                     <th>FILE</th>
+                     <th>{% trans "EMAIL" %}</th>
+                     <th>{% trans "FILE" %}</th>
                   </tr>
                  </thead>
                  <tbody>
@@ -2105,16 +2105,16 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-user-secret"></i> TRACKERS</strong>
+             <strong><i class="fas fa-user-secret"></i> {% trans "TRACKERS" %}</strong>
              </p>
               <div class="table-responsive">
               {% if trackers %}
                <table id="table_trackers" class="table table-bordered table-hover table-striped">
                 <thead>
                   <tr>
-                    <th>TRACKER NAME</th>
-                    <th>CATEGORIES</th>
-                    <th>URL</th>
+                    <th>{% trans "TRACKER NAME" %}</th>
+                    <th>{% trans "CATEGORIES" %}</th>
+                    <th>{% trans "URL" %}</th>
                   </tr>
                 </thead>
                <tbody>
@@ -2152,7 +2152,7 @@
          <div class="card">
            <div class="card-body">
               <p>
-              <strong><i class="fas fa-key"></i> POSSIBLE HARDCODED SECRETS</strong>
+              <strong><i class="fas fa-key"></i> {% trans "POSSIBLE HARDCODED SECRETS" %}</strong>
               </p>
                 <div class="list-group">
                   {% include 'base/list.html' with list=secrets type="secrets" limit=100 %}
@@ -2173,17 +2173,17 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-font"></i> STRINGS</strong>
+             <strong><i class="fas fa-font"></i> {% trans "STRINGS" %}</strong>
              </p>
                <div class="list-group">
               {% if app_type not in 'so' %}
-                  <p><strong>From APK Resource</strong></p>
+                  <p><strong>{% trans "From APK Resource" %}</strong></p>
                   {% include 'base/list.html' with list=strings.strings_apk_res type="strings" limit=100 %}
-                  <p></p><p><strong>From Code</strong></p>
+                  <p></p><p><strong>{% trans "From Code" %}</strong></p>
                   {% include 'base/list.html' with list=strings.strings_code type="strings" limit=100 %}
               {% endif %}
                     <p></p>
-                    <p><strong>From Shared Objects</strong></p>
+                    <p><strong>{% trans "From Shared Objects" %}</strong></p>
                     {% for key, val in strings.items %}
                       {% if key == 'strings_so' %}
                         {% for ls in val %}
@@ -2214,7 +2214,7 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fa fa-th"></i> SYMBOLS</strong>
+             <strong><i class="fa fa-th"></i> {% trans "SYMBOLS" %}</strong>
              </p>
                <div class="list-group">
                 {% include 'base/list.html' with list=file_analysis type="symbols" limit=50 %}
@@ -2237,7 +2237,7 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fa fa-language"></i> ACTIVITIES</strong>
+             <strong><i class="fa fa-language"></i> {% trans "ACTIVITIES" %}</strong>
              </p>
                <div class="list-group">
                   <p>
@@ -2260,7 +2260,7 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fa fa-cogs"></i> SERVICES</strong>
+             <strong><i class="fa fa-cogs"></i> {% trans "SERVICES" %}</strong>
              </p>
                <div class="list-group">
                   <p>
@@ -2283,7 +2283,7 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fa fa-assistive-listening-systems"></i> RECEIVERS</strong>
+             <strong><i class="fa fa-assistive-listening-systems"></i> {% trans "RECEIVERS" %}</strong>
              </p>
                <div class="list-group">
                   <p>
@@ -2307,7 +2307,7 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fa fa-database"></i> PROVIDERS</strong>
+             <strong><i class="fa fa-database"></i> {% trans "PROVIDERS" %}</strong>
              </p>
                <div class="list-group">
                   <p>
@@ -2330,7 +2330,7 @@
       <div class="card">
         <div class="card-body">
             <p>
-            <strong><i class="fab fa-buffer"></i> LIBRARIES</strong>
+            <strong><i class="fab fa-buffer"></i> {% trans "LIBRARIES" %}</strong>
             </p>
               <div class="list-group">
                 {% include 'base/list.html' with list=libraries type="libraries" limit=100 %}
@@ -2375,7 +2375,7 @@
       <div class="card">
         <div class="card-body">
             <p>
-            <strong><i class="far fa-copy"></i> FILES</strong>
+            <strong><i class="far fa-copy"></i> {% trans "FILES" %}</strong>
             </p>
               <div class="list-group">
                 {% include 'base/list.html' with list=files type="files" limit=200 %}
@@ -2406,9 +2406,9 @@
         <table id="sup_table" class="table table-bordered table-hover table-striped">
           <thead>
             <tr>
-                <th>Suppression Type</th>
-                <th>By Rule ID</th>
-                <th>By Files</th>
+                <th>{% trans "Suppression Type" %}</th>
+                <th>{% trans "By Rule ID" %}</th>
+                <th>{% trans "By Files" %}</th>
             </tr>
         </thead>
         <tbody>
@@ -2429,6 +2429,7 @@
 <script src="{% static "datatables/js/pdfmake.min.js" %}"></script>
 <script src="{% static "datatables/js/vfs_fonts.js" %}"></script>
 <script src="{% static "datatables/js/datatables.combined.min.js" %}"></script>
+{% include "base/datatables_i18n.html" %}
 <script src="{% static "others/js/datatables_init.js" %}"></script>
 <script src="{% static "amcharts/core.js" %}"></script>
 <script src="{% static "amcharts/maps.js" %}"></script>
@@ -2559,9 +2560,9 @@ imageSeries.data = [
 <table id="scan_logs" class="table table-bordered table-hover table-striped">
   <thead>
     <tr>
-        <th>Timestamp</th>
-        <th>Event</th>
-        <th>Error</th>
+        <th>{% trans "Timestamp" %}</th>
+        <th>{% trans "Event" %}</th>
+        <th>{% trans "Error" %}</th>
     </tr>
   </thead>
 <tbody>

@@ -8,6 +8,8 @@ import json
 import logging
 import os
 import platform
+from pathlib import Path
+from shutil import which
 
 from django.http import HttpResponse
 from django.template.loader import get_template
@@ -46,11 +48,33 @@ logger = logging.getLogger(__name__)
 try:
     import pdfkit
 except ImportError:
+    pdfkit = None
     logger.warning(
         'wkhtmltopdf is not installed/configured properly.'
         ' PDF Report Generation is disabled')
-logger = logging.getLogger(__name__)
 ctype = 'application/json; charset=utf-8'
+
+
+def _pdfkit_configuration():
+    """Locate wkhtmltopdf for pdfkit."""
+    if pdfkit is None:
+        return None
+    candidates = []
+    if getattr(settings, 'WKHTMLTOPDF_BINARY', ''):
+        candidates.append(settings.WKHTMLTOPDF_BINARY)
+    wkhtml = which('wkhtmltopdf')
+    if wkhtml:
+        candidates.append(wkhtml)
+    if platform.system() == 'Windows':
+        candidates.append(
+            r'C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe')
+    for path in candidates:
+        if path and Path(path).is_file():
+            return pdfkit.configuration(wkhtmltopdf=path)
+    return None
+
+
+PDFKIT_CONFIG = _pdfkit_configuration()
 
 
 @login_required
@@ -131,7 +155,16 @@ def pdf(request, checksum, api=False, jsonres=False):
                 if proxies['https']:
                     options['proxy'] = proxies['https']
                 html = template.render(context)
-                pdf_dat = pdfkit.from_string(html, False, options=options)
+                if PDFKIT_CONFIG is None:
+                    raise OSError(
+                        'wkhtmltopdf is not installed. Install it from '
+                        'https://wkhtmltopdf.org/downloads.html or set '
+                        'MOBSF_WKHTMLTOPDF_BINARY.')
+                pdf_dat = pdfkit.from_string(
+                    html,
+                    False,
+                    options=options,
+                    configuration=PDFKIT_CONFIG)
                 if api:
                     return {'pdf_dat': pdf_dat}
                 return HttpResponse(pdf_dat,

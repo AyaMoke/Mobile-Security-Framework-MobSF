@@ -1,5 +1,5 @@
 {% extends "base/base_layout.html" %}
-   {% load static %}
+   {% load static i18n %}
      {% block sidebar_option %}
       sidebar-mini
      {% endblock %}
@@ -22,7 +22,7 @@
         <!-- Sidebar user panel (optional) -->
       <div class="user-panel mt-3 pb-3 mb-3 d-flex">
         <div class="info">
-          <a href="#" class="d-block">Dynamic Analyzer</a>
+          <a href="#" class="d-block">{% trans "Dynamic Analyzer" %}</a>
         </div>
       </div>
 
@@ -34,7 +34,7 @@
             <a href="#information" class="nav-link">
               <i class="nav-icon fas fa-info-circle"></i>
               <p>
-                Information
+                {% trans "Information" %}
               </p>
             </a>
           </li>
@@ -43,7 +43,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fa fa-mobile"></i>
               <p>
-                Frida API Monitor
+                {% trans "Frida API Monitor" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -65,7 +65,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fa fa-mobile"></i>
               <p>
-                Xposed API Monitor
+                {% trans "Xposed API Monitor" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -86,7 +86,7 @@
             <a href="#tls_tests" class="nav-link">
               <i class="nav-icon fas fa-lock"></i>
               <p>
-                TLS/SSL Security Tester
+                {% trans "TLS/SSL Security Tester" %}
               </p>
             </a>
           </li>
@@ -94,7 +94,7 @@
             <a href="#exportedactivitytester" class="nav-link">
               <i class="nav-icon fas fa-shapes"></i>
               <p>
-                Exported Activity Tester
+                {% trans "Exported Activity Tester" %}
               </p>
             </a>
           </li>
@@ -102,7 +102,7 @@
             <a href="#activitytester" class="nav-link">
               <i class="nav-icon fa fa-language"></i>
               <p>
-                Activity Tester
+                {% trans "Activity Tester" %}
               </p>
             </a>
           </li>
@@ -110,7 +110,7 @@
             <a href="#screenshots" class="nav-link">
               <i class="nav-icon fas fa-images"></i>
               <p>
-                Screenshots
+                {% trans "Screenshots" %}
               </p>
             </a>
           </li>
@@ -118,7 +118,7 @@
             <a href="#deps" class="nav-link">
               <i class="nav-icon fas fa-running"></i>
               <p>
-                Runtime Dependencies
+                {% trans "Runtime Dependencies" %}
               </p>
             </a>
           </li>
@@ -126,7 +126,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fa fa-bug"></i>
               <p>
-                Malware Analysis
+                {% trans "Malware Analysis" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -134,13 +134,13 @@
               <li class="nav-item">
                 <a href="#serverlocations" class="nav-link">
                   <i class="fas fa-globe-asia nav-icon"></i>
-                  <p>Server Locations</p>
+                  <p>{% trans "Server Locations" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#malware_check" class="nav-link">
                   <i class="fab fa-searchengin nav-icon"></i>
-                  <p>Domain Malware Check</p>
+                  <p>{% trans "Domain Malware Check" %}</p>
                 </a>
               </li>
             </ul>
@@ -149,7 +149,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fa fa-plus"></i>
               <p>
-                Reconnaissance
+                {% trans "Reconnaissance" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -157,31 +157,31 @@
               <li class="nav-item">
                 <a href="#clipboard" class="nav-link">
                   <i class="fas fa-paste nav-icon"></i>
-                  <p>Clipboard Dump</p>
+                  <p>{% trans "Clipboard Dump" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#urls" class="nav-link">
                   <i class="fas fa-globe nav-icon"></i>
-                  <p>URLs</p>
+                  <p>{% trans "URLs" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#emails" class="nav-link">
                   <i class="fas fa-envelope nav-icon"></i>
-                  <p>Emails</p>
+                  <p>{% trans "Emails" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#trackers" class="nav-link">
                   <i class="fas fa-user-secret nav-icon"></i>
-                  <p>Trackers</p>
+                  <p>{% trans "Trackers" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#b64" class="nav-link">
                   <i class="fas fa-puzzle-piece nav-icon"></i>
-                  <p>Base64 Strings</p>
+                  <p>{% trans "Base64 Strings" %}</p>
                 </a>
               </li>
             </ul>
@@ -190,7 +190,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon far fa-copy"></i>
               <p>
-                File Analysis
+                {% trans "File Analysis" %}
                 <i class="fas fa-angle-left right"></i>
               </p>
             </a>
@@ -198,19 +198,19 @@
               <li class="nav-item">
                 <a href="#sqlitedb" class="nav-link">
                   <i class="fas fa-database nav-icon"></i>
-                  <p>SQLite Database</p>
+                  <p>{% trans "SQLite Database" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#xmlfiles" class="nav-link">
                   <i class="fas fa-file-code nav-icon"></i>
-                  <p>XML Files</p>
+                  <p>{% trans "XML Files" %}</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="#other_files" class="nav-link">
                   <i class="fas fa-file-contract nav-icon"></i>
-                  <p>Other Files</p>
+                  <p>{% trans "Other Files" %}</p>
                 </a>
               </li>
             </ul>
@@ -219,7 +219,7 @@
             <a href="javascript:window.print()" class="nav-link">
             <i class="nav-icon fas fa-print"></i>
             <p>
-              Download / Print Report
+              {% trans "Download / Print Report" %}
             </p>
             </a>
           </li>
@@ -256,32 +256,32 @@
               <h5 class="card-title"></h5>
                 <div class="row">
                 <div class="col-12">
-                  <p><strong><i class="fas fa-info-circle"></i> INFORMATION</strong></p>
+                  <p><strong><i class="fas fa-info-circle"></i> {% trans "INFORMATION" %}</strong></p>
                    <div align="center">
                       <p>
                       {% if apimon %}
-                      <a target="_blank" class="btn btn-primary" role="button" href="{% url 'live_api' %}?hash={{ hash }}&amp;package={{ package }}"><i class="fa fa-mobile"></i> API Monitor View</a>
+                      <a target="_blank" class="btn btn-primary" role="button" href="{% url 'live_api' %}?hash={{ hash }}&amp;package={{ package }}"><i class="fa fa-mobile"></i> {% trans "API Monitor View" %}</a>
                       {% endif %}
                       {% if frida_logs %}
-                          <a target="_blank" class="btn btn-primary" role="button" href="{% url 'frida_logs' %}?hash={{ hash }}&amp;package={{ package }}"><i class="fas fa-spider"></i> Frida Logs View</a>
+                          <a target="_blank" class="btn btn-primary" role="button" href="{% url 'frida_logs' %}?hash={{ hash }}&amp;package={{ package }}"><i class="fas fa-spider"></i> {% trans "Frida Logs View" %}</a>
                       {% endif %}
-                          <a class="btn btn-success" target="_blank" role="button" href="{% url 'httptools' %}?project={{package}}"><i class="fab fa-hire-a-helper"></i> Start HTTPTools</a>
+                          <a class="btn btn-success" target="_blank" role="button" href="{% url 'httptools' %}?project={{package}}"><i class="fab fa-hire-a-helper"></i> {% trans "Start HTTPTools" %}</a>
                       </p>
-                      <p><h6><strong>Raw Logs</strong></h6></p>
+                      <p><h6><strong>{% trans "Raw Logs" %}</strong></h6></p>
                       <p>
                       {% if droidmon %}
-                         <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-x_logcat.txt"><i class="fa fa-mobile"></i> Droidmon API Monitor Logs</a>
+                         <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-x_logcat.txt"><i class="fa fa-mobile"></i> {% trans "Droidmon API Monitor Logs" %}</a>
                       {% endif %}
                       {% if apimon %}
-                         <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-api_monitor.txt"><i class="fas fa-water"></i> API Monitor Logs</a>
+                         <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-api_monitor.txt"><i class="fas fa-water"></i> {% trans "API Monitor Logs" %}</a>
                       {% endif %}
                       {% if frida_logs %}
-                         <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-frida_out.txt"><i class="fas fa-water"></i> Frida Logs</a>
+                         <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-frida_out.txt"><i class="fas fa-water"></i> {% trans "Frida Logs" %}</a>
                       {% endif %}
-                      <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-web_traffic.txt"><i class="fas fa-water"></i> HTTP(S) Traffic</a>
-                      <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-logcat.txt"><i class="fas fa-water"></i> Logcat Logs</a>
-                      <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-dump.txt"><i class="fas fa-water"></i> Dumpsys Logs</a> 
-                      <a class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-app_data.tar"><i class="fas fa-download"></i> Application Data</a>
+                      <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-web_traffic.txt"><i class="fas fa-water"></i> {% trans "HTTP(S) Traffic" %}</a>
+                      <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-logcat.txt"><i class="fas fa-water"></i> {% trans "Logcat Logs" %}</a>
+                      <a target="_blank" class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-dump.txt"><i class="fas fa-water"></i> {% trans "Dumpsys Logs" %}</a> 
+                      <a class="btn btn-primary btn-sm" role="button" href="{% url 'download' %}{{ hash }}-app_data.tar"><i class="fas fa-download"></i> {% trans "Application Data" %}</a>
                       </p>
                    </div>
                 </div>
@@ -309,8 +309,8 @@
                  <table class="table table-striped">
                     <thead>
                     <tr>
-                      <th>CLASS</th>
-                      <th>METHOD</th>
+                      <th>{% trans "CLASS" %}</th>
+                      <th>{% trans "METHOD" %}</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -319,17 +319,17 @@
                         <td>{{ call|key:"class" }}</td>
                         <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;">
                             <b>{{ call|key:"method" }}</b>
-                            <p> <br /><b><i>Arguments:</i></b> {{ call|key:"arguments" }} </p>
+                            <p> <br /><b><i>{% trans "Arguments" %}:</i></b> {{ call|key:"arguments" }} </p>
                               {% if call|key:"result" %}
-                            <p><b><i>Result: </i></b>{{ call|key:"result"}} </p>
+                            <p><b><i>{% trans "Result" %}: </i></b>{{ call|key:"result"}} </p>
                               {% endif %}
                               {% if call|key:"returnValue" %}
-                            <p><b><i>Return Value: </i></b>{{ call|key:"returnValue"}} </p>
+                            <p><b><i>{% trans "Return Value" %}: </i></b>{{ call|key:"returnValue"}} </p>
                             {% endif %}
                             {% if call|key:"decoded" %}
-                              <p> <b><i>Decoded String: </i></b>{{ call|key:"decoded" }} </p>
+                              <p> <b><i>{% trans "Decoded String" %}: </i></b>{{ call|key:"decoded" }} </p>
                             {% endif %}
-                            <p> <b><i>Called From: </i></b>{{ call|key:"calledFrom" }} </p>
+                            <p> <b><i>{% trans "Called From" %}: </i></b>{{ call|key:"calledFrom" }} </p>
                         </td>
                       </tr>
                     {% endfor %}
@@ -359,8 +359,8 @@
                  <table class="table table-striped">
                     <thead>
                     <tr>
-                      <th>CLASS</th>
-                      <th>METHOD</th>
+                      <th>{% trans "CLASS" %}</th>
+                      <th>{% trans "METHOD" %}</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -370,13 +370,13 @@
                         <td style="word-wrap: break-word;min-width: 160px;max-width: 160px;">
                             <b>{{ call|key:"method" }}</b>
                             {% if call|key:"args" %}
-                            <br/><p> <b><i>Arguments:</i></b> {{ call|key:"args" }} </p>
+                            <br/><p> <b><i>{% trans "Arguments" %}:</i></b> {{ call|key:"args" }} </p>
                             {% endif %}
                             {% if call|key:"decoded" %}
-                              <p> <b><i>Decoded String: </i></b>{{ call|key:"decoded" }} </p>
+                              <p> <b><i>{% trans "Decoded String" %}: </i></b>{{ call|key:"decoded" }} </p>
                             {% endif %}
                               {% if call|key:"return" %}
-                              <br/><p><b><i>Return: </i></b>{{ call|key:"return" }} </p>
+                              <br/><p><b><i>{% trans "Return" %}: </i></b>{{ call|key:"return" }} </p>
                               {% endif %}
                         </td>
                      </tr>
@@ -404,14 +404,14 @@
         <div class="card">
           <div class="card-body">
               <p>
-                <strong><i class="fas fa-lock"></i> TLS/SSL Security Tester</strong>
+                <strong><i class="fas fa-lock"></i> {% trans "TLS/SSL Security Tester" %}</strong>
             </p>
              <div class="table-responsive">
               <table class="table table-bordered table-hover table-striped">
                 <thead>
                     <tr>
-                      <th>TESTS</th>
-                      <th>RESULT</th>
+                      <th>{% trans "TESTS" %}</th>
+                      <th>{% trans "RESULT" %}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -450,14 +450,14 @@
         <div class="card">
           <div class="card-body">
               <p>
-                <strong><i class="fas fa-shapes"></i> EXPORTED ACTIVITY TESTER</strong>
+                <strong><i class="fas fa-shapes"></i> {% trans "EXPORTED ACTIVITY TESTER" %}</strong>
             </p>
              <div class="table-responsive">
                     <table class="table table-bordered table-hover table-striped">
                       <thead>
                         <tr>
-                          <th>SCREENSHOT</th>
-                          <th>ACTIVITY</th>
+                          <th>{% trans "SCREENSHOT" %}</th>
+                          <th>{% trans "ACTIVITY" %}</th>
                         </tr>
                      </thead>
                      <tbody>
@@ -487,14 +487,14 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fa fa-language"></i> ACTIVITY TESTER</strong>
+             <strong><i class="fa fa-language"></i> {% trans "ACTIVITY TESTER" %}</strong>
              <p>
              <div class="table-responsive">
                   <table class="table table-bordered table-hover table-striped">
                     <thead>
                       <tr>
-                        <th>SCREENSHOT</th>
-                        <th>ACTIVITY</th>
+                        <th>{% trans "SCREENSHOT" %}</th>
+                        <th>{% trans "ACTIVITY" %}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -523,11 +523,11 @@
         <div class="card">
           <div class="card-body">
               <p>
-             <strong><i class="fas fa-images"></i> SCREENSHOTS</strong>
+             <strong><i class="fas fa-images"></i> {% trans "SCREENSHOTS" %}</strong>
              </p>
                <div class="list-group">
                       {% for i in screenshots %}
-                        <img alt="Screenshot" src="{% url 'download' %}{{ hash }}-screenshots-apk/{{ i}}" class="img-thumbnail" height="600" width="350">
+                        <img alt="{% trans "Screenshot" %}" src="{% url 'download' %}{{ hash }}-screenshots-apk/{{ i}}" class="img-thumbnail" height="600" width="350">
                       {% endfor %}
               </div>
               
@@ -548,7 +548,7 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-running"></i> RUNTIME DEPENDENCIES</strong>
+             <strong><i class="fas fa-running"></i> {% trans "RUNTIME DEPENDENCIES" %}</strong>
              </p>
                 {% if runtime_dependencies %} 
                 <div class="list-group">
@@ -579,7 +579,7 @@
         <div class="card">
           <div class="card-body">
             <p>
-             <strong><i class="fas fa-globe-asia"></i> SERVER LOCATIONS</strong>
+             <strong><i class="fas fa-globe-asia"></i> {% trans "SERVER LOCATIONS" %}</strong>
              </p>
               <div class="table-responsive">
                 <div id="chartdiv"></div>
@@ -587,12 +587,12 @@
 
             <div class="table-responsive">
               {% if domains %}
-              <p></br>This app may communicate with the following OFAC sanctioned list of countries.</p>
+              <p></br>{% trans "This app may communicate with the following OFAC sanctioned list of countries." %}</p>
              <table id="table_ofac" class="table table-bordered table-hover table-striped">
                   <thead>
                   <tr>
-                     <th>DOMAIN</th>
-                     <th>COUNTRY/REGION</th>
+                     <th>{% trans "DOMAIN" %}</th>
+                     <th>{% trans "COUNTRY/REGION" %}</th>
                   </tr>
                  </thead>
                  <tbody>
@@ -600,10 +600,10 @@
                  {% if details|key:"ofac" == True %}
                   <tr><td>{{domain}}</td>
                   <td>
-                    <strong>IP: </strong>{{details|key:"geolocation"|key:"ip"}}  <br/>
-                    <strong>Country: </strong>{{details|key:"geolocation"|key:"country_long"}} <br/>
-                    <strong>Region: </strong>{{details|key:"geolocation"|key:"region"}} <br/>
-                    <strong>City: </strong>{{details|key:"geolocation"|key:"city"}} <br/>
+                    <strong>{% trans "IP" %}: </strong>{{details|key:"geolocation"|key:"ip"}}  <br/>
+                    <strong>{% trans "Country" %}: </strong>{{details|key:"geolocation"|key:"country_long"}} <br/>
+                    <strong>{% trans "Region" %}: </strong>{{details|key:"geolocation"|key:"region"}} <br/>
+                    <strong>{% trans "City" %}: </strong>{{details|key:"geolocation"|key:"city"}} <br/>
                   </td>
                   </tr>
                   {% endif %}
@@ -629,16 +629,16 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fab fa-searchengin"></i> DOMAIN MALWARE CHECK</strong>
+             <strong><i class="fab fa-searchengin"></i> {% trans "DOMAIN MALWARE CHECK" %}</strong>
              </p>
               <div class="table-responsive">
               {% if domains %} 
                 <table id="table_malware" class="table table-bordered table-hover table-striped">
                   <thead>
                   <tr>
-                     <th>DOMAIN</th>
-                     <th>STATUS</th>
-                     <th>GEOLOCATION</th>
+                     <th>{% trans "DOMAIN" %}</th>
+                     <th>{% trans "STATUS" %}</th>
+                     <th>{% trans "GEOLOCATION" %}</th>
                   </tr>
                  </thead>
                  <tbody>
@@ -648,9 +648,9 @@
                     {% if details|key:"bad" == "yes" %}
                     <span class="badge bg-danger">malware</span><br/>
                       <pre>
-                      <strong>URL: </strong>{{details|key:"domain_or_url"}}
-                      <strong>IP: </strong><span class="badge bg-danger">{{details|key:"ip"}}</span>
-                      <strong>Description: </strong>{{details|key:"desc"}}
+                      <strong>{% trans "URL" %}: </strong>{{details|key:"domain_or_url"}}
+                      <strong>{% trans "IP" %}: </strong><span class="badge bg-danger">{{details|key:"ip"}}</span>
+                      <strong>{% trans "Description" %}: </strong>{{details|key:"desc"}}
                       </pre>
                   {% else %}
                     <span class="badge bg-success">good</span><br/>
@@ -658,16 +658,16 @@
                   </td>
                   <td>
                     {% if details|key:"geolocation" %}
-                      <strong>IP: </strong>{{details|key:"geolocation"|key:"ip"}}  <br/>
-                      <strong>Country: </strong>{{details|key:"geolocation"|key:"country_long"}} <br/>
-                      <strong>Region: </strong>{{details|key:"geolocation"|key:"region"}} <br/>
-                      <strong>City: </strong>{{details|key:"geolocation"|key:"city"}} <br/>
-                      <strong>Latitude: </strong>{{details|key:"geolocation"|key:"latitude"}} <br/>
-                      <strong>Longitude: </strong>{{details|key:"geolocation"|key:"longitude"}} <br/>
-                      <strong>View: <a target="_blank" href="http://maps.google.com/maps?q={{details|key:"geolocation"|key:"latitude"}},{{details|key:"geolocation"|key:"longitude"}}">Google Map</a>
+                      <strong>{% trans "IP" %}: </strong>{{details|key:"geolocation"|key:"ip"}}  <br/>
+                      <strong>{% trans "Country" %}: </strong>{{details|key:"geolocation"|key:"country_long"}} <br/>
+                      <strong>{% trans "Region" %}: </strong>{{details|key:"geolocation"|key:"region"}} <br/>
+                      <strong>{% trans "City" %}: </strong>{{details|key:"geolocation"|key:"city"}} <br/>
+                      <strong>{% trans "Latitude" %}: </strong>{{details|key:"geolocation"|key:"latitude"}} <br/>
+                      <strong>{% trans "Longitude" %}: </strong>{{details|key:"geolocation"|key:"longitude"}} <br/>
+                      <strong>{% trans "View" %}: <a target="_blank" href="http://maps.google.com/maps?q={{details|key:"geolocation"|key:"latitude"}},{{details|key:"geolocation"|key:"longitude"}}">{% trans "Google Map" %}</a>
 
                     {% else %}
-                    No Geolocation information available.
+                    {% trans "No Geolocation information available." %}
                     {% endif %}
                   </td>
                   </tr>
@@ -693,7 +693,7 @@
         <div class="card">
           <div class="card-body">
               <p>
-             <strong><i class="fas fa-paste"></i> CLIPBOARD DUMP</strong>
+             <strong><i class="fas fa-paste"></i> {% trans "CLIPBOARD DUMP" %}</strong>
              </p>
               <div class="list-group">
                 {% for f in clipboard %}
@@ -717,7 +717,7 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-globe"></i> URLS</strong>
+             <strong><i class="fas fa-globe"></i> {% trans "URLS" %}</strong>
              </p>
                 {% if urls %} 
                 <div class="list-group">
@@ -742,7 +742,7 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-envelope"></i> EMAILS</strong>
+             <strong><i class="fas fa-envelope"></i> {% trans "EMAILS" %}</strong>
              </p>
                  {% if emails %} 
                 <div class="list-group">
@@ -767,16 +767,16 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-user-secret"></i> TRACKERS</strong>
+             <strong><i class="fas fa-user-secret"></i> {% trans "TRACKERS" %}</strong>
              </p>
               <div class="table-responsive">
               {% if trackers %}
                <table id="table_trackers" class="table table-bordered table-hover table-striped">
                 <thead>
                   <tr>
-                    <th>TRACKER NAME</th>
-                    <th>CATEGORIES</th>
-                    <th>URL</th>
+                    <th>{% trans "TRACKER NAME" %}</th>
+                    <th>{% trans "CATEGORIES" %}</th>
+                    <th>{% trans "URL" %}</th>
                   </tr>
                 </thead>
                <tbody>
@@ -812,13 +812,13 @@
             <div class="col-lg-12">
             <div class="card">
               <div class="card-body">
-              <p><strong><i class="fas fa-puzzle-piece"></i> BASE64 STRINGS DECODED</strong></p>
+              <p><strong><i class="fas fa-puzzle-piece"></i> {% trans "BASE64 STRINGS DECODED" %}</strong></p>
                 <div class="table-responsive">
                  <table class="table table-striped">
                     <thead>
                     <tr>
-                      <th>CALLED</th>
-                      <th>DECODED STRING</th>
+                      <th>{% trans "CALLED" %}</th>
+                      <th>{% trans "DECODED STRING" %}</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -851,13 +851,13 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-database"></i> SQLITE DATABASE</strong>
+             <strong><i class="fas fa-database"></i> {% trans "SQLITE DATABASE" %}</strong>
              </p>
               <div class="table-responsive">
                     <table class="table table-bordered table-hover table-striped">
                       <thead>
                         <tr>
-                          <th>FILES</th>
+                          <th>{% trans "FILES" %}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -883,13 +883,13 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-file-code"></i> XML FILES</strong>
+             <strong><i class="fas fa-file-code"></i> {% trans "XML FILES" %}</strong>
              </p>
                <div class="table-responsive">
                     <table class="table table-bordered table-hover table-striped">
                       <thead>
                         <tr>
-                          <th>FILES</th>
+                          <th>{% trans "FILES" %}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -915,13 +915,13 @@
         <div class="card">
           <div class="card-body">
              <p>
-             <strong><i class="fas fa-file-contract"></i> OTHER FILES</strong>
+             <strong><i class="fas fa-file-contract"></i> {% trans "OTHER FILES" %}</strong>
              </p>
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover table-striped">
                       <thead>
                         <tr>
-                          <th>FILES</th>
+                          <th>{% trans "FILES" %}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -948,6 +948,7 @@
 <script src="{% static "datatables/js/pdfmake.min.js" %}"></script>
 <script src="{% static "datatables/js/vfs_fonts.js" %}"></script>
 <script src="{% static "datatables/js/datatables.combined.min.js" %}"></script>
+{% include "base/datatables_i18n.html" %}
 <script src="{% static "others/js/datatables_init.js" %}"></script>
 <script src="{% static "amcharts/core.js" %}"></script>
 <script src="{% static "amcharts/maps.js" %}"></script>

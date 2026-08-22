@@ -73,6 +73,11 @@ msgstr "ログアウト"
 msgid "Search"
 msgstr "検索"
 
+#: mobsf/templates/base/nav.html
+#: mobsf/templates/general/home.html
+msgid "Language"
+msgstr "言語"
+
 #: mobsf/templates/general/home.html
 msgid "SCANS"
 msgstr "スキャン"
@@ -165,3 +170,1567 @@ msgstr "次へ"
 #: mobsf/templates/general/recent.html
 msgid "Items per page"
 msgstr "表示件数"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Static Analyzer"
+msgstr "静的解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Information"
+msgstr "情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Scan Options"
+msgstr "スキャンオプション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Signer Certificate"
+msgstr "署名証明書"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Permissions"
+msgstr "パーミッション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Android API"
+msgstr "Android API"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Browsable Activities"
+msgstr "ブラウズ可能なアクティビティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Security Analysis"
+msgstr "セキュリティ解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Malware Analysis"
+msgstr "マルウェア解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Reconnaissance"
+msgstr "情報収集"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Components"
+msgstr "コンポーネント"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "PDF Report"
+msgstr "PDF レポート"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Print Report"
+msgstr "印刷"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Start Dynamic Analysis"
+msgstr "動的解析を開始"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "APP SCORES"
+msgstr "アプリスコア"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Average CVSS"
+msgstr "平均 CVSS"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Security Score"
+msgstr "セキュリティスコア"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Trackers Detection"
+msgstr "トラッカー検出"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "VirusTotal Detection"
+msgstr "VirusTotal 検出"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "FILE INFORMATION"
+msgstr "ファイル情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "File Name"
+msgstr "ファイル名"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Size"
+msgstr "サイズ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "APP INFORMATION"
+msgstr "アプリ情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "App Name"
+msgstr "アプリ名"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Package Name"
+msgstr "パッケージ名"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Main Activity"
+msgstr "メインアクティビティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Target SDK"
+msgstr "Target SDK"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Min SDK"
+msgstr "Min SDK"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Max SDK"
+msgstr "Max SDK"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Android Version Name"
+msgstr "Android バージョン名"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Android Version Code"
+msgstr "Android バージョンコード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "EXPORTED ACTIVITIES"
+msgstr "外部公開アクティビティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "EXPORTED SERVICES"
+msgstr "外部公開サービス"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "EXPORTED RECEIVERS"
+msgstr "外部公開レシーバー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "EXPORTED PROVIDERS"
+msgstr "外部公開プロバイダー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "View All"
+msgstr "すべて表示"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SCAN OPTIONS"
+msgstr "スキャンオプション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Rescan"
+msgstr "再スキャン"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Manage Suppressions"
+msgstr "警告の抑制"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Scan Logs"
+msgstr "スキャンログ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "DECOMPILED CODE"
+msgstr "逆コンパイルコード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "View AndroidManifest.xml"
+msgstr "AndroidManifest.xml を表示"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "View Source"
+msgstr "ソースを表示"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "View Smali"
+msgstr "Smali を表示"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Download Java Code"
+msgstr "Java コードをダウンロード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Download Smali Code"
+msgstr "Smali コードをダウンロード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Download"
+msgstr "ダウンロード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "PLAYSTORE INFORMATION"
+msgstr "Play ストア情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SIGNER CERTIFICATE"
+msgstr "署名証明書"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "APPLICATION PERMISSIONS"
+msgstr "パーミッション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "ANDROID API"
+msgstr "Android API"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "BROWSABLE ACTIVITIES"
+msgstr "ブラウズ可能なアクティビティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Network Security"
+msgstr "ネットワークセキュリティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "NETWORK SECURITY"
+msgstr "ネットワークセキュリティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Certificate Analysis"
+msgstr "証明書解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "CERTIFICATE ANALYSIS"
+msgstr "証明書解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Manifest Analysis"
+msgstr "Manifest 解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "MANIFEST ANALYSIS"
+msgstr "Manifest 解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Code Analysis"
+msgstr "コード解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "CODE ANALYSIS"
+msgstr "コード解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Binary Analysis"
+msgstr "バイナリ解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SHARED LIBRARY BINARY ANALYSIS"
+msgstr "共有ライブラリのバイナリ解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "NIAP Analysis"
+msgstr "NIAP 解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "NIAP ANALYSIS v1.3"
+msgstr "NIAP 解析 v1.3"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "File Analysis"
+msgstr "ファイル解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "FILE ANALYSIS"
+msgstr "ファイル解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Firebase Analysis"
+msgstr "Firebase 解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "FIREBASE DATABASE ANALYSIS"
+msgstr "Firebase データベース解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Malware Lookup"
+msgstr "マルウェア検索"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "MALWARE LOOKUP"
+msgstr "マルウェア検索"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "APKiD Analysis"
+msgstr "APKiD 解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "APKiD ANALYSIS"
+msgstr "APKiD 解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Behaviour Analysis"
+msgstr "振る舞い解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "BEHAVIOUR ANALYSIS"
+msgstr "振る舞い解析"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "VIRUSTOTAL SCAN"
+msgstr "VirusTotal スキャン"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Abused Permissions"
+msgstr "悪用されやすいパーミッション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "ABUSED PERMISSIONS"
+msgstr "悪用されやすいパーミッション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Top Malware Permissions"
+msgstr "特によく悪用されるパーミッション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Other Common Permissions"
+msgstr "その他の悪用されやすいパーミッション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "<strong>Malware Permissions</strong> are the top permissions that are widely abused by known malware."
+msgstr "<strong>特によく悪用されるパーミッション</strong>は、既知のマルウェアに広く悪用されている上位のパーミッションです。"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "<strong>Other Common Permissions</strong> are permissions that are commonly abused by known malware."
+msgstr "<strong>その他の悪用されやすいパーミッション</strong>は、既知のマルウェアによく悪用されるパーミッションです。"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "This app may communicate with the following OFAC sanctioned list of countries."
+msgstr "このアプリは、次の OFAC 制裁対象国と通信している可能性があります。"
+
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Server Locations"
+msgstr "サーバー所在地"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SERVER LOCATIONS"
+msgstr "サーバー所在地"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Domain Malware Check"
+msgstr "ドメインマルウェアチェック"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "DOMAIN MALWARE CHECK"
+msgstr "ドメインマルウェアチェック"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Emails"
+msgstr "メール"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "EMAILS"
+msgstr "メール"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Trackers"
+msgstr "トラッカー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "TRACKERS"
+msgstr "トラッカー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Hardcoded Secrets"
+msgstr "ハードコードされたシークレット"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "POSSIBLE HARDCODED SECRETS"
+msgstr "ハードコードされたシークレット"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Strings"
+msgstr "文字列"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "STRINGS"
+msgstr "文字列"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Symbols"
+msgstr "シンボル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SYMBOLS"
+msgstr "シンボル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Libraries"
+msgstr "ライブラリ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "LIBRARIES"
+msgstr "ライブラリ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Files"
+msgstr "ファイル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "FILES"
+msgstr "ファイル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Dynamic Analysis Report"
+msgstr "動的解析レポート"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Activities"
+msgstr "アクティビティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Services"
+msgstr "サービス"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Receivers"
+msgstr "レシーバー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Providers"
+msgstr "プロバイダー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "ACTIVITIES"
+msgstr "アクティビティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SERVICES"
+msgstr "サービス"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "RECEIVERS"
+msgstr "レシーバー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "PROVIDERS"
+msgstr "プロバイダー"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "Search:"
+msgstr "検索:"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "Showing _START_ to _END_ of _TOTAL_ entries"
+msgstr "_TOTAL_ 件中 _START_～_END_ 件を表示"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "Showing 0 to 0 of 0 entries"
+msgstr "0 件"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "(filtered from _MAX_ total entries)"
+msgstr "（全 _MAX_ 件から絞り込み）"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "No data available in table"
+msgstr "テーブルにデータがありません"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "No matching records found"
+msgstr "一致するデータがありません"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "First"
+msgstr "先頭"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "Last"
+msgstr "末尾"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "Show _MENU_ entries"
+msgstr "_MENU_ 件表示"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "entries"
+msgstr "件"
+
+#: mobsf/templates/base/datatables_i18n.html
+msgid "entry"
+msgstr "件"
+
+#: mobsf/templates/base/list.html
+#: mobsf/templates/base/list_href.html
+#, python-format
+msgid "Showing all <strong>%(count)s</strong> %(type_label)s"
+msgstr "<strong>%(count)s</strong> 件の%(type_label)sを表示"
+
+#: mobsf/templates/base/list.html
+#: mobsf/templates/base/list_href.html
+#, python-format
+msgid "Show all <strong>%(count)s</strong> %(type_label)s"
+msgstr "<strong>%(count)s</strong> 件の%(type_label)sをすべて表示"
+
+#: mobsf/templates/base/list.html
+msgid "secrets"
+msgstr "シークレット"
+
+#: mobsf/templates/base/list.html
+msgid "strings"
+msgstr "文字列"
+
+#: mobsf/templates/base/list.html
+msgid "activities"
+msgstr "アクティビティ"
+
+#: mobsf/templates/base/list.html
+msgid "services"
+msgstr "サービス"
+
+#: mobsf/templates/base/list.html
+msgid "receivers"
+msgstr "レシーバー"
+
+#: mobsf/templates/base/list.html
+msgid "providers"
+msgstr "プロバイダー"
+
+#: mobsf/templates/base/list.html
+msgid "libraries"
+msgstr "ライブラリ"
+
+#: mobsf/templates/base/list.html
+msgid "files"
+msgstr "ファイル"
+
+#: mobsf/templates/base/list.html
+msgid "symbols"
+msgstr "シンボル"
+
+#: mobsf/templates/base/list.html
+msgid "Versioned Packages"
+msgstr "バージョン付きパッケージ"
+
+#: mobsf/templates/base/list.html
+msgid "Packages"
+msgstr "パッケージ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "No Shared Objects found."
+msgstr "共有オブジェクトは見つかりませんでした。"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "PERMISSION"
+msgstr "パーミッション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "STATUS"
+msgstr "状態"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "INFO"
+msgstr "情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "DESCRIPTION"
+msgstr "説明"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "CODE MAPPINGS"
+msgstr "コードマッピング"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "ACTIVITY"
+msgstr "アクティビティ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "INTENT"
+msgstr "インテント"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "NO"
+msgstr "NO"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SCOPE"
+msgstr "スコープ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SEVERITY"
+msgstr "重大度"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "TITLE"
+msgstr "タイトル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "ISSUE"
+msgstr "指摘"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "OPTIONS"
+msgstr "操作"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "STANDARDS"
+msgstr "関連基準"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SHARED OBJECT"
+msgstr "共有オブジェクト"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "STACK CANARY"
+msgstr "STACK CANARY"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SYMBOLS STRIPPED"
+msgstr "シンボル除去"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "IDENTIFIER"
+msgstr "識別子"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "REQUIREMENT"
+msgstr "要件"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "FEATURE"
+msgstr "機能"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "DETECTIONS"
+msgstr "検出"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "FINDINGS"
+msgstr "検出結果"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "DETAILS"
+msgstr "詳細"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "RULE ID"
+msgstr "ルール ID"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "BEHAVIOUR"
+msgstr "振る舞い"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "LABEL"
+msgstr "ラベル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "DETECTION"
+msgstr "検出"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "DOMAIN"
+msgstr "ドメイン"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "COUNTRY/REGION"
+msgstr "国/地域"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "GEOLOCATION"
+msgstr "位置情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "EMAIL"
+msgstr "メール"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "TRACKER NAME"
+msgstr "トラッカー名"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "CATEGORIES"
+msgstr "カテゴリ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Suppression Type"
+msgstr "抑制の種類"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "By Rule ID"
+msgstr "ルール ID"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "By Files"
+msgstr "ファイル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Timestamp"
+msgstr "日時"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Event"
+msgstr "イベント"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Error"
+msgstr "エラー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "high"
+msgstr "高"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "HIGH"
+msgstr "高"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "warning"
+msgstr "警告"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "WARNING"
+msgstr "警告"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "info"
+msgstr "情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "secure"
+msgstr "安全"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SECURE"
+msgstr "安全"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SUPPRESSED"
+msgstr "抑制済み"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "dangerous"
+msgstr "危険"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "normal"
+msgstr "通常"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "SignatureOrSystem"
+msgstr "署名またはシステム"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "signature"
+msgstr "署名"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "unknown"
+msgstr "不明"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Show Files"
+msgstr "ファイルを表示"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "IP"
+msgstr "IP"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Country"
+msgstr "国"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Region"
+msgstr "地域"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "City"
+msgstr "都市"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Latitude"
+msgstr "緯度"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Longitude"
+msgstr "経度"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "View"
+msgstr "表示"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Google Map"
+msgstr "Google マップ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "No Geolocation information available."
+msgstr "位置情報はありません。"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Failed to read Code Signing Certificate."
+msgstr "コード署名証明書を読み取れませんでした。"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "APKiD not enabled."
+msgstr "APKiD は無効です。"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+#, python-format
+msgid "%(positives)s / %(total)s AVs found this file Malicious!"
+msgstr "%(positives)s / %(total)s 件のウイルス対策ソフトがこのファイルをマルウェアと判定しました。"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Full Report"
+msgstr "詳細レポート"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "From APK Resource"
+msgstr "APK リソースから"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "From Code"
+msgstr "コードから"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "From Shared Objects"
+msgstr "共有オブジェクトから"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Anti-VM Code"
+msgstr "アンチVMコード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Anti Disassembly Code"
+msgstr "アンチ逆アセンブルコード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Anti Debug Code"
+msgstr "アンチデバッグコード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Compiler"
+msgstr "コンパイラ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Abnormal Code"
+msgstr "異常なコード"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Obfuscator"
+msgstr "難読化"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Protector"
+msgstr "プロテクター"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Packer Found"
+msgstr "パッカー検出"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Dropper Found"
+msgstr "ドロッパー検出"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Manipulator Found"
+msgstr "マニピュレーター検出"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "accessibility service"
+msgstr "ユーザー補助サービス"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "account"
+msgstr "アカウント"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "accounts"
+msgstr "アカウント"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "admin"
+msgstr "デバイス管理者"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "applications"
+msgstr "アプリ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "calendar"
+msgstr "カレンダー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "calllog"
+msgstr "通話履歴"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "camera"
+msgstr "カメラ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "collection"
+msgstr "情報収集"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "command"
+msgstr "コマンド"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "connection"
+msgstr "接続"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "contact"
+msgstr "連絡先"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "control"
+msgstr "制御"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "dexClassLoader"
+msgstr "DexClassLoader"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "evasion"
+msgstr "回避"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "exec"
+msgstr "実行"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "file"
+msgstr "ファイル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "http"
+msgstr "HTTP"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "location"
+msgstr "位置情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "lock"
+msgstr "ロック"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "network"
+msgstr "ネットワーク"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "notification"
+msgstr "通知"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "packer"
+msgstr "パッカー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "permission"
+msgstr "パーミッション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "phone"
+msgstr "電話"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "pin"
+msgstr "PIN"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "power manager"
+msgstr "電源管理"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "privacy"
+msgstr "プライバシー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "record"
+msgstr "録音"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "reflection"
+msgstr "リフレクション"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "screen"
+msgstr "画面"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "sms"
+msgstr "SMS"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "so"
+msgstr "共有オブジェクト"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "socket"
+msgstr "ソケット"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "telephony"
+msgstr "テレフォニー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "wifi"
+msgstr "Wi-Fi"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Title"
+msgstr "タイトル"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Score"
+msgstr "スコア"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Installs"
+msgstr "インストール数"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Price"
+msgstr "価格"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Android Version Support"
+msgstr "対応 Android バージョン"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Category"
+msgstr "カテゴリ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Play Store URL"
+msgstr "Play Store URL"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Developer"
+msgstr "開発者"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Developer ID"
+msgstr "開発者 ID"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Developer Address"
+msgstr "開発者住所"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Developer Website"
+msgstr "開発者ウェブサイト"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Developer Email"
+msgstr "開発者メール"
+
+#: mobsf/templates/static_analysis/android_source_analysis.html
+msgid "Developer Details"
+msgstr "開発者情報"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Release Date"
+msgstr "リリース日"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Privacy Policy"
+msgstr "プライバシーポリシー"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Privacy link"
+msgstr "表示"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Description"
+msgstr "説明"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Schemes"
+msgstr "スキーム"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Hosts"
+msgstr "ホスト"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Ports"
+msgstr "ポート"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Mime Types"
+msgstr "MIME タイプ"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Paths"
+msgstr "パス"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Path Prefixes"
+msgstr "パス接頭辞"
+
+#: mobsf/templates/static_analysis/android_binary_analysis.html
+msgid "Path Patterns"
+msgstr "パスパターン"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Dynamic Analyzer"
+msgstr "動的解析"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Show Screen"
+msgstr "画面を表示"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Stop Screen"
+msgstr "画面を停止"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Remove Root CA"
+msgstr "ルート CA を削除"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Install Root CA"
+msgstr "ルート CA をインストール"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Unset HTTP(S) Proxy"
+msgstr "HTTP(S) プロキシを解除"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Set HTTP(S) Proxy"
+msgstr "HTTP(S) プロキシを設定"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "TLS/SSL Security Tester"
+msgstr "TLS/SSL セキュリティテスター"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Exported Activity Tester"
+msgstr "外部公開アクティビティテスター"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Activity Tester"
+msgstr "アクティビティテスター"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Get Dependencies"
+msgstr "依存関係を取得"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Take a Screenshot"
+msgstr "スクリーンショット"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Logcat Stream"
+msgstr "Logcat ストリーム"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Live API Monitor"
+msgstr "ライブ API モニター"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Generate Report"
+msgstr "レポートを生成"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Please Wait..."
+msgstr "お待ちください..."
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Text Input"
+msgstr "テキスト入力"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Errors"
+msgstr "エラー"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Run App"
+msgstr "アプリを実行"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Default Frida Scripts"
+msgstr "標準 Frida スクリプト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "API Monitoring"
+msgstr "API 監視"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "SSL Pinning Bypass"
+msgstr "SSL ピン留め回避"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Root Detection Bypass"
+msgstr "ルート検出回避"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Debugger Check Bypass"
+msgstr "デバッガー検出回避"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Clipboard Monitor"
+msgstr "クリップボード監視"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Auxiliary Frida Scripts"
+msgstr "補助 Frida スクリプト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Enumerate Loaded Classes"
+msgstr "ロード済みクラスの列挙"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Capture Strings"
+msgstr "文字列の取得"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Capture String Comparisons"
+msgstr "文字列比較の取得"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Enumerate Class methods"
+msgstr "クラスメソッドの列挙"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Search Class Pattern"
+msgstr "クラスパターン検索"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Trace Class Methods"
+msgstr "クラスメソッドのトレース"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Instrumentation"
+msgstr "インストルメンテーション"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Spawn & Inject"
+msgstr "Spawn して注入"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Inject"
+msgstr "注入"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Attach"
+msgstr "アタッチ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Injected Code"
+msgstr "注入コード"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "User Interface"
+msgstr "ユーザーインターフェイス"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Exported Activities"
+msgstr "外部公開アクティビティ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Start Activity"
+msgstr "アクティビティを開始"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Deep Links"
+msgstr "ディープリンク"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Deeplink"
+msgstr "ディープリンク"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Frida Code Editor"
+msgstr "Frida コードエディタ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Available Scripts (Use CTRL to choose multiple)"
+msgstr "利用可能なスクリプト（Ctrl で複数選択）"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Load"
+msgstr "読み込む"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Frida Logs"
+msgstr "Frida ログ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Data refreshed in every 3 seconds."
+msgstr "3秒ごとに更新されます。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Attach to a Running Process"
+msgstr "実行中のプロセスにアタッチ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Select a process"
+msgstr "プロセスを選択"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Injected Frida Script"
+msgstr "注入済み Frida スクリプト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Run TLS/SSL Security Tests"
+msgstr "TLS/SSL セキュリティテストを実行"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "TLS/SSL Security test helps you to evaluate the security of your application's network connections. These tests are applicable only for applications that performs network connections over HTTP protocol. We run multiple TLS/SSL tests against the application."
+msgstr "TLS/SSL セキュリティテストは、アプリのネットワーク接続の安全性を評価します。HTTP で通信するアプリに適用されます。複数の TLS/SSL テストを実行します。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "TLS Misconfiguration Test"
+msgstr "TLS 設定不備テスト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Enable HTTPS MITM Proxy, Remove Root CA, Run the App for 25 seconds."
+msgstr "HTTPS MITM プロキシを有効にし、ルート CA を削除してアプリを 25 秒実行します。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "This test will uncover insecure configurations that allow HTTPS connections bypassing certificate errors or SSL/TLS errors in WebViews. This is equivalent to not having TLS."
+msgstr "証明書エラーや WebView の SSL/TLS エラーを無視して HTTPS 接続する不安全な設定を検出します。TLS が無いのと同義です。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "TLS Pinning/Certificate Transparency Test"
+msgstr "TLS ピン留め / Certificate Transparency テスト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Enable HTTPS MITM Proxy, Install Root CA, Run the App for 25 seconds."
+msgstr "HTTPS MITM プロキシを有効にし、ルート CA をインストールしてアプリを 25 秒実行します。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "This test will evaluate the application's TLS/SSL hardening controls and will check if the application implement certificate or public key pinning and or certificate transparency."
+msgstr "アプリの TLS/SSL 強化策を評価し、証明書ピン留め、公開鍵ピン留め、Certificate Transparency の有無を確認します。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "TLS Pinning/Certificate Transparency Bypass Test"
+msgstr "TLS ピン留め / Certificate Transparency 回避テスト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Enable HTTPS MITM Proxy, Install Root CA, Bypass Certificate/Public Key Pinning or Certificate Transparency."
+msgstr "HTTPS MITM プロキシを有効にし、ルート CA をインストールしたうえで、証明書/公開鍵ピン留めまたは Certificate Transparency の回避を試みます。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "This test tries to bypass certificate or public key pinning and or certificate transparency controls in your application. MobSF can bypass most of the generic implementations."
+msgstr "証明書ピン留め、公開鍵ピン留め、Certificate Transparency の回避を試みます。一般的な実装の多くは MobSF で回避できます。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "NOTE:"
+msgstr "注意:"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "For Better results, while the application is running, navigate through different business logic flows that will trigger network connections over HTTP protocol. Make sure that no other applications are running during the test."
+msgstr "より良い結果を得るには、アプリ実行中に HTTP 通信が発生する画面を操作してください。テスト中は他のアプリを起動しないでください。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Test Progress"
+msgstr "テスト進捗"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "TESTS"
+msgstr "テスト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "RESULT"
+msgstr "結果"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Cleartext Traffic Test"
+msgstr "平文通信テスト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Run TLS/SSL Tests"
+msgstr "TLS/SSL テストを実行"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Shell Access"
+msgstr "シェルアクセス"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_analyzer.html
+msgid "Enter \"help\" for more information."
+msgstr "詳細は help と入力してください。"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Frida API Monitor"
+msgstr "Frida API モニター"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Xposed API Monitor"
+msgstr "Xposed API モニター"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Screenshots"
+msgstr "スクリーンショット"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Runtime Dependencies"
+msgstr "ランタイム依存関係"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Clipboard Dump"
+msgstr "クリップボードダンプ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "URLs"
+msgstr "URL"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Base64 Strings"
+msgstr "Base64 文字列"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "SQLite Database"
+msgstr "SQLite データベース"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "XML Files"
+msgstr "XML ファイル"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Other Files"
+msgstr "その他のファイル"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Download / Print Report"
+msgstr "ダウンロード / 印刷"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "INFORMATION"
+msgstr "情報"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "API Monitor View"
+msgstr "API モニター表示"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Frida Logs View"
+msgstr "Frida ログ表示"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Start HTTPTools"
+msgstr "HTTPTools を起動"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Raw Logs"
+msgstr "生ログ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Droidmon API Monitor Logs"
+msgstr "Droidmon API モニターログ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "API Monitor Logs"
+msgstr "API モニターログ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "HTTP(S) Traffic"
+msgstr "HTTP(S) トラフィック"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Logcat Logs"
+msgstr "Logcat ログ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Dumpsys Logs"
+msgstr "Dumpsys ログ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Application Data"
+msgstr "アプリデータ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "CLASS"
+msgstr "クラス"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "METHOD"
+msgstr "メソッド"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Arguments"
+msgstr "引数"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Result"
+msgstr "結果"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Return Value"
+msgstr "戻り値"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Decoded String"
+msgstr "デコード文字列"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Called From"
+msgstr "呼び出し元"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Return"
+msgstr "戻り値"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Not Tested"
+msgstr "未テスト"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "EXPORTED ACTIVITY TESTER"
+msgstr "外部公開アクティビティテスター"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "ACTIVITY TESTER"
+msgstr "アクティビティテスター"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "SCREENSHOT"
+msgstr "スクリーンショット"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "SCREENSHOTS"
+msgstr "スクリーンショット"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "RUNTIME DEPENDENCIES"
+msgstr "ランタイム依存関係"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "CLIPBOARD DUMP"
+msgstr "クリップボードダンプ"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "URLS"
+msgstr "URL"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "URL"
+msgstr "URL"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "BASE64 STRINGS DECODED"
+msgstr "Base64 デコード文字列"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "CALLED"
+msgstr "呼び出し"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "DECODED STRING"
+msgstr "デコード文字列"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "SQLITE DATABASE"
+msgstr "SQLite データベース"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "XML FILES"
+msgstr "XML ファイル"
+
+#: mobsf/templates/dynamic_analysis/android/dynamic_report.html
+msgid "OTHER FILES"
+msgstr "その他のファイル"
+
+

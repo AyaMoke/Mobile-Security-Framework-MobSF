@@ -1,7 +1,7 @@
 //Datatables
 $(function () {
     // Datatable
-    $('table').DataTable({
+    var tableOptions = {
       "paging": true,
       "lengthChange": false,
       "searching": true,
@@ -42,5 +42,9 @@ $(function () {
             className: 'btn-default btn-sm-menu btn-xs',
         },
       ],
-    });
+    };
+    if (window.MOBSF_DATATABLES_LANG) {
+      tableOptions.language = window.MOBSF_DATATABLES_LANG;
+    }
+    $('table').DataTable(tableOptions);
   });

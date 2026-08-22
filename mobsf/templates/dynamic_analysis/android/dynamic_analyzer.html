@@ -1,6 +1,6 @@
 
 {% extends "base/base_layout.html" %}
-{% load static %}
+{% load static i18n %}
 {% block sidebar_option %}
     sidebar-collapse
 {% endblock %}
@@ -91,7 +91,7 @@
     <div class="container-fluid">
       <div class="row mb-2">
         <div id="mobsf_header" align="center" style="padding-left: 20px;">
-            <h2><strong>Dynamic Analyzer </strong>- {{ package }}</h2>
+            <h2><strong>{% trans "Dynamic Analyzer" %} </strong>- {{ package }}</h2>
         </div>
       </div>
     </div>
@@ -105,21 +105,21 @@
               <!-- /.card-header -->
               <div class="card-body">
                  <div id="but" align="center">
-                  <a href="#" id="screen" class="btn btn-primary" role="button"><i class="fa fa-mobile-alt"></i> Show Screen</a>
-                  <a href="#" id="rootca" class="btn btn-primary" role="button"><i class="fa fa-certificate"></i> Remove Root CA</a>
+                  <a href="#" id="screen" class="btn btn-primary" role="button" data-streaming="0" data-label-show="{% trans "Show Screen" %}" data-label-stop="{% trans "Stop Screen" %}"><i class="fa fa-mobile-alt"></i> {% trans "Show Screen" %}</a>
+                  <a href="#" id="rootca" class="btn btn-primary" role="button" data-ca="installed" data-label-remove="{% trans "Remove Root CA" %}" data-label-install="{% trans "Install Root CA" %}"><i class="fa fa-certificate"></i> {% trans "Remove Root CA" %}</a>
                   {% if android_version >= 5 %}
-                  <a href="#" id="proxy" class="btn btn-primary" role="button"><i class="fas fa-eye-slash"></i> Unset HTTP(S) Proxy</a>
-                  <a href="#" id="tls_test" class="btn btn-primary" role="button"  data-toggle="modal" data-target="#tls_modal"><i class="fa fa-lock"></i> TLS/SSL Security Tester</a>
+                  <a href="#" id="proxy" class="btn btn-primary" role="button" data-proxy="on" data-label-unset="{% trans "Unset HTTP(S) Proxy" %}" data-label-set="{% trans "Set HTTP(S) Proxy" %}"><i class="fas fa-eye-slash"></i> {% trans "Unset HTTP(S) Proxy" %}</a>
+                  <a href="#" id="tls_test" class="btn btn-primary" role="button"  data-toggle="modal" data-target="#tls_modal"><i class="fa fa-lock"></i> {% trans "TLS/SSL Security Tester" %}</a>
                   {% endif %}
-                  <a href="#" id="expactt" class="btn btn-primary" role="button"><i class="fa fa-language"></i> Exported Activity Tester</a>
-                  <a href="#" id="actt" class="btn btn-primary" role="button"><i class="fa fa-rocket"></i> Activity Tester</a>
+                  <a href="#" id="expactt" class="btn btn-primary" role="button"><i class="fa fa-language"></i> {% trans "Exported Activity Tester" %}</a>
+                  <a href="#" id="actt" class="btn btn-primary" role="button"><i class="fa fa-rocket"></i> {% trans "Activity Tester" %}</a>
                   {% if android_version >= 5 %}
-                  <a href="#" id="deps" class="btn btn-primary" role="button"><i class="fas fa-running"></i> Get Dependencies</a>
+                  <a href="#" id="deps" class="btn btn-primary" role="button"><i class="fas fa-running"></i> {% trans "Get Dependencies" %}</a>
                   {% endif %}
-                  <a href="#" id="ss" class="btn btn-primary" role="button"><i class="fa fa-camera"></i> Take a Screenshot</a>
-                  <a href="#" id="logstream" class="btn btn-primary"><i class="fa fa-water"></i> Logcat Stream</a>
-                  <a href="{% url 'live_api' %}?hash={{ hash }}&amp;package={{ package }}" id="apimon" target="_blank" class="btn btn-primary" style='display: none'><i class="fa fa-search"></i> Live API Monitor</a>
-                  <a href="#" id="stop" class="btn btn-info" role="button" ><i class="fa fa-file-alt"></i> Generate Report</a>
+                  <a href="#" id="ss" class="btn btn-primary" role="button"><i class="fa fa-camera"></i> {% trans "Take a Screenshot" %}</a>
+                  <a href="#" id="logstream" class="btn btn-primary"><i class="fa fa-water"></i> {% trans "Logcat Stream" %}</a>
+                  <a href="{% url 'live_api' %}?hash={{ hash }}&amp;package={{ package }}" id="apimon" target="_blank" class="btn btn-primary" style='display: none'><i class="fa fa-search"></i> {% trans "Live API Monitor" %}</a>
+                  <a href="#" id="stop" class="btn btn-info" role="button" data-label-wait="{% trans "Please Wait..." %}"><i class="fa fa-file-alt"></i> {% trans "Generate Report" %}</a>
                 </div>
               </div>
               <!-- /.card-body -->
@@ -148,7 +148,7 @@
                 <div class="card-body">
                   <p>
                   <div class="input-group input-group-sm">
-                    <input class="form-control form-control-navbar" id="android_text" type="text" placeholder="Text Input" >
+                    <input class="form-control form-control-navbar" id="android_text" type="text" placeholder="{% trans "Text Input" %}" >
                     <div class="input-group-append">
                       <button id="android_text_btn" class="btn btn-primary">
                         <i class="far fa-paper-plane"></i>
@@ -174,10 +174,10 @@
               <div class="card-header p-0 border-bottom-0">
                 <ul class="nav nav-tabs" id="tabnav" role="tablist">
                   <li class="nav-item">
-                    <a class="nav-link active" id="dm-tab" data-toggle="pill" href="#dm" role="tab" aria-controls="dm" aria-selected="true">Dynamic Analyzer</a>
+                    <a class="nav-link active" id="dm-tab" data-toggle="pill" href="#dm" role="tab" aria-controls="dm" aria-selected="true">{% trans "Dynamic Analyzer" %}</a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link" id="errors-tab" data-toggle="pill" href="#errors" role="tab" aria-controls="errors" aria-selected="false">Errors</a>
+                    <a class="nav-link" id="errors-tab" data-toggle="pill" href="#errors" role="tab" aria-controls="errors" aria-selected="false">{% trans "Errors" %}</a>
                   </li>
                 </ul>
               </div>
@@ -188,7 +188,7 @@
                 {% if android_version < 5 %}
                 <!-- xposed only-->
                 <br>
-                <button id="run_app" class="btn btn-success"><i class="fas fa-play"></i> Run App</button>
+                <button id="run_app" class="btn btn-success"><i class="fas fa-play"></i> {% trans "Run App" %}</button>
                 {% endif %}
                 <!--box-->
                 <div class="box box-primary">
@@ -199,103 +199,103 @@
                       <div id="frida_options">
                         <hr/>
                           <div class="form-group">
-                          <h4> Default Frida Scripts </h4>
+                          <h4> {% trans "Default Frida Scripts" %} </h4>
                             <label>
                                 <input name="default_hooks" type="checkbox" value="api_monitor" checked>
-                                API Monitoring 
+                                {% trans "API Monitoring" %}
                               </label>
                               <label>
                                 <input name="default_hooks" type="checkbox" value="ssl_pinning_bypass" checked>
-                                SSL Pinning Bypass 
+                                {% trans "SSL Pinning Bypass" %}
                               </label>
                               <label>
                               <input name="default_hooks" type="checkbox"  value="root_bypass" checked>
-                                Root Detection Bypass 
+                                {% trans "Root Detection Bypass" %}
                               </label>
                               <label>
                               <input name="default_hooks" type="checkbox" value="debugger_check_bypass" checked>
-                                Debugger Check Bypass
+                                {% trans "Debugger Check Bypass" %}
                               </label>
                               <label>
                                 <input name="default_hooks" type="checkbox" value="dump_clipboard" checked>
-                                Clipboard Monitor
+                                {% trans "Clipboard Monitor" %}
                                 </label>
                           </div>
                         <hr/>
                        <div class="form-group">
-                        <h4> Auxiliary Frida Scripts</h4>
+                        <h4> {% trans "Auxiliary Frida Scripts" %}</h4>
                             <label>
                             <input name="auxiliary" type="checkbox" value="enum_class" id="enum_class">
-                              Enumerate Loaded Classes
+                              {% trans "Enumerate Loaded Classes" %}
                             </label> 
                              <label>
                             <input name="auxiliary" type="checkbox" value="string_catch" id="string_catch">
-                               Capture Strings
+                               {% trans "Capture Strings" %}
                             </label>
                              <label>
                             <input name="auxiliary" type="checkbox" value="string_compare" id="string_compare">
-                                Capture String Comparisons
+                                {% trans "Capture String Comparisons" %}
                             </label>
                             <br />
                              <label>
                               <input onclick="aux_click(this)" name="auxiliary" type="checkbox" value="enum_methods" id="enum_methods">
-                              Enumerate Class methods
+                              {% trans "Enumerate Class methods" %}
                             </label>
                              <input type="text" class="form-control" id="class_name" placeholder="java.io.File">
 
                              <label>
                               <input onclick="aux_click(this)" name="auxiliary" type="checkbox" value="search_class" id="search_class">
-                              Search Class Pattern
+                              {% trans "Search Class Pattern" %}
                             </label>
                              <input type="text" class="form-control" id="class_search" placeholder="ssl\.Trust*">
                              <label>
                              <input onclick="aux_click(this)" name="auxiliary" type="checkbox"  value="trace_class" id="trace_class">
-                              Trace Class Methods
+                              {% trans "Trace Class Methods" %}
                             </label>
                              <input type="text" class="form-control" id="class_trace" placeholder="java.net.Socket,java.io.File,java.lang.String">
                        </div>
                     
                         <hr/>
                         <div class="form-group">
-                          <h4> Instrumentation </h4>
+                          <h4> {% trans "Instrumentation" %} </h4>
                         </div>
 
                         <div class="box-footer">
-                          <button id="frida_spawn" type="submit" class="btn btn-success btn-sm"><i class="far fa-play-circle"></i> Spawn & Inject</button>
-                          <button id="frida_session" type="submit" class="btn btn-success btn-sm" disabled><i class="fas fa-redo"></i> Inject </button>
-                          <button id="frida_attach" type="submit" class="btn btn-success btn-sm"><i class="fas fa-bug"></i> Attach </button>
-                          <button id="frida_get" class="btn btn-primary btn-sm" hidden><i class="fas fa-code"></i> Injected Code</button>
+                          <button id="frida_spawn" type="submit" class="btn btn-success btn-sm"><i class="far fa-play-circle"></i> {% trans "Spawn & Inject" %}</button>
+                          <button id="frida_session" type="submit" class="btn btn-success btn-sm" disabled><i class="fas fa-redo"></i> {% trans "Inject" %} </button>
+                          <button id="frida_attach" type="submit" class="btn btn-success btn-sm"><i class="fas fa-bug"></i> {% trans "Attach" %} </button>
+                          <button id="frida_get" class="btn btn-primary btn-sm" hidden><i class="fas fa-code"></i> {% trans "Injected Code" %}</button>
                        </div>
                       </div>  <!--Frida options, hidden for xposed -->
 
 
                         <hr/>
                         <div class="form-group">
-                          <h4> User Interface </h4>
+                          <h4> {% trans "User Interface" %} </h4>
                         </div>
 
                         {% if activities or exported_activities %}
-                        <label class="box-title" for="activities">Activities</label>
+                        <label class="box-title" for="activities">{% trans "Activities" %}</label>
                         <div class="form-group form-inline" id="start_activity_form">
                           <select style="width: 15rem" class="form-select form-control form-group mb-2 mr-3" name="activities" id="activities">
-                            <optgroup label="Exported Activities">
+                            <optgroup label="{% trans "Exported Activities" %}">
                               {% for activity in exported_activities %}
                             <option value="{{ activity }}">{{ activity }}</option>
                                       {% endfor %}
                             </optgroup>
-                            <optgroup label="Activities">
+                            <optgroup label="{% trans "Activities" %}">
                                         {% for activity in activities %}
                               <option value="{{ activity }}">{{ activity }}</option>
                                         {% endfor %}
                             </optgroup>
                           </select>
-                          <button id="start_activity" type="submit" class="btn btn-primary btn-sm form-group mb-2">♢ Start Activity</button>
+                          <button id="start_activity" type="submit" class="btn btn-primary btn-sm form-group mb-2">♢ {% trans "Start Activity" %}</button>
                         </div>
                         {% endif %}
             
                         {% if deeplinks %}
                         <div class="mt-3">
-                          <label class="box-title" for="deeplinks">Deep Links</label>
+                          <label class="box-title" for="deeplinks">{% trans "Deep Links" %}</label>
                           <div class="form-group form-inline">
                             <select class="form-select form-control form-group mb-2 mr-2" name="schemes" id="schemes">
                             {% for activity, intent in deeplinks.items %}
@@ -330,7 +330,7 @@
                               {% endfor %}
                             </select>
                             <input type="text" class="form-control form-group mb-2 mr-2" id="query" placeholder="/foo?bar=">
-                            <button id="start_deeplink" type="submit" class="btn btn-primary btn-sm form-group mb-2">▶ Deeplink</button>
+                            <button id="start_deeplink" type="submit" class="btn btn-primary btn-sm form-group mb-2">▶ {% trans "Deeplink" %}</button>
                           </div>
                         </div>
                         {% endif %}
@@ -369,7 +369,7 @@
            <div class="col-md-5" id="codeedit">
             <div class="card card-default">
               <div class="card-header">
-                <h3 class="card-title"><i class="fa fa-code"></i> Frida Code Editor </h3>
+                <h3 class="card-title"><i class="fa fa-code"></i> {% trans "Frida Code Editor" %} </h3>
                 <!-- /.card-tools -->
               </div>
               <!-- /.card-header -->
@@ -383,8 +383,8 @@
                 </div>
                 <br/>
                 <div class="form-group">
-                  <span class="box-title">Available Scripts (Use CTRL to choose multiple)  </span>
-                  <button id="loadscript" type="submit" class="btn btn-primary btn-sm">Load</button>
+                  <span class="box-title">{% trans "Available Scripts (Use CTRL to choose multiple)" %}  </span>
+                  <button id="loadscript" type="submit" class="btn btn-primary btn-sm">{% trans "Load" %}</button>
                 </div>
                 <div class="form-group">
                   <select id="fd_scs" size="10" multiple="" class="form-control">
@@ -423,8 +423,8 @@
               <!-- /.card-header -->
               <div class="card-body">
                    <div>
-                    <h4 class="page-header"><strong>Frida Logs </strong></h4>
-                    <div id="messages"></br>Data refreshed in every 3 seconds.</div>
+                    <h4 class="page-header"><strong>{% trans "Frida Logs" %} </strong></h4>
+                    <div id="messages"></br>{% trans "Data refreshed in every 3 seconds." %}</div>
                     <pre class="frida-pre" id="frida-logs" style="font-size:15pt"></pre>
                   </div>
               </div>
@@ -454,7 +454,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Attach to a Running Process</h5>
+        <h5 class="modal-title" id="exampleModalLabel">{% trans "Attach to a Running Process" %}</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -462,13 +462,13 @@
       <div class="modal-body">
         <form role="form">
           <div class="form-group">
-            <select id="process_select" class="form-select" aria-label="Select a process">
+            <select id="process_select" class="form-select" aria-label="{% trans "Select a process" %}">
             </select>
           </div>
         </form>
       </div>
       <div class="modal-footer">
-        <button id="attach_to_pid" type="button" class="btn btn-primary"><i class="fas fa-bug"></i> Attach</button>
+        <button id="attach_to_pid" type="button" class="btn btn-primary"><i class="fas fa-bug"></i> {% trans "Attach" %}</button>
       </div>
 
     </div>
@@ -480,7 +480,7 @@
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header">
-        <h4 class="modal-title">Injected Frida Script</h4>
+        <h4 class="modal-title">{% trans "Injected Frida Script" %}</h4>
         <button type="button" class="close" data-dismiss="modal">&times;</button>
       </div>
       <div class="modal-body" id="injected_content">
@@ -495,7 +495,7 @@
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header">
-        <h4 class="modal-title">Run TLS/SSL Security Tests - {{ package }}</h4>
+        <h4 class="modal-title">{% trans "Run TLS/SSL Security Tests" %} - {{ package }}</h4>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">×</span>
         </button>
@@ -503,48 +503,48 @@
       <div class="modal-body">
         <form role="form">
             <div class="form-group">
-                <p>TLS/SSL Security test helps you to evaluate the security of your application's network connections. These tests are applicable only for applications that performs network connections over HTTP protocol. We run multiple TLS/SSL tests against the application.<br>
+                <p>{% trans "TLS/SSL Security test helps you to evaluate the security of your application's network connections. These tests are applicable only for applications that performs network connections over HTTP protocol. We run multiple TLS/SSL tests against the application." %}<br>
                 </p>
                 <p>
-                <strong>TLS Misconfiguration Test </strong> - Enable HTTPS MITM Proxy, Remove Root CA, Run the App for 25 seconds.<br>
-                <code>This test will uncover insecure configurations that allow HTTPS connections bypassing certificate errors or SSL/TLS errors in WebViews. This is equivalent to not having TLS.</code><br>
+                <strong>{% trans "TLS Misconfiguration Test" %} </strong> - {% trans "Enable HTTPS MITM Proxy, Remove Root CA, Run the App for 25 seconds." %}<br>
+                <code>{% trans "This test will uncover insecure configurations that allow HTTPS connections bypassing certificate errors or SSL/TLS errors in WebViews. This is equivalent to not having TLS." %}</code><br>
                 </p>
                 <p>
-                <strong>TLS Pinning/Certificate Transparency Test </strong> - Enable HTTPS MITM Proxy, Install Root CA, Run the App for 25 seconds.<br>
-                <code>This test will evaluate the application's TLS/SSL hardening controls and will check if the application implement certificate or public key pinning and or certificate transparency.</code><br>
+                <strong>{% trans "TLS Pinning/Certificate Transparency Test" %} </strong> - {% trans "Enable HTTPS MITM Proxy, Install Root CA, Run the App for 25 seconds." %}<br>
+                <code>{% trans "This test will evaluate the application's TLS/SSL hardening controls and will check if the application implement certificate or public key pinning and or certificate transparency." %}</code><br>
                 <p>
-                <strong>TLS Pinning/Certificate Transparency Bypass Test </strong> - Enable HTTPS MITM Proxy, Install Root CA, Bypass Certificate/Public Key Pinning or Certificate Transparency.<br>
-                <code>This test tries to bypass certificate or public key pinning and or certificate transparency controls in your application. MobSF can bypass most of the generic implementations.</code><br>
+                <strong>{% trans "TLS Pinning/Certificate Transparency Bypass Test" %} </strong> - {% trans "Enable HTTPS MITM Proxy, Install Root CA, Bypass Certificate/Public Key Pinning or Certificate Transparency." %}<br>
+                <code>{% trans "This test tries to bypass certificate or public key pinning and or certificate transparency controls in your application. MobSF can bypass most of the generic implementations." %}</code><br>
                 </p>
-                <p><strong>NOTE: </strong><i>For Better results, while the application is running, navigate through different business logic flows that will trigger network connections over HTTP protocol. Make sure that no other applications are running during the test.</i></p>
+                <p><strong>{% trans "NOTE:" %} </strong><i>{% trans "For Better results, while the application is running, navigate through different business logic flows that will trigger network connections over HTTP protocol. Make sure that no other applications are running during the test." %}</i></p>
               </div>
             <div class="form-group">
-              <label>Test Progress</label>
+              <label>{% trans "Test Progress" %}</label>
               <textarea id="tls_text" class="form-control" rows="10" placeholder="" disabled=""></textarea>
             </div>
             <div class="form-group">
               <table class="table table-bordered table-hover table-striped">
                 <thead>
                     <tr>
-                      <th>TESTS</th>
-                      <th>RESULT</th>
+                      <th>{% trans "TESTS" %}</th>
+                      <th>{% trans "RESULT" %}</th>
                   </tr>
                 </thead>
                 <tbody>
                    <tr>
-                    <td>TLS Misconfiguration Test</td>
+                    <td>{% trans "TLS Misconfiguration Test" %}</td>
                     <td id="tls_1">-</td>
                   </tr>
                   <tr>
-                    <td>TLS Pinning/Certificate Transparency Test</td>
+                    <td>{% trans "TLS Pinning/Certificate Transparency Test" %}</td>
                     <td id="tls_2">-</td>
                   </tr>
                   <tr>
-                    <td>TLS Pinning/Certificate Transparency Bypass Test</td>
+                    <td>{% trans "TLS Pinning/Certificate Transparency Bypass Test" %}</td>
                     <td id="tls_3">-</td>
                   </tr>
                   <tr>
-                    <td>Cleartext Traffic Test</td>
+                    <td>{% trans "Cleartext Traffic Test" %}</td>
                     <td id="tls_4">-</td>
                   </tr>
               </tbody>
@@ -554,7 +554,7 @@
           </form>
       </div>
        <div class="modal-footer">
-        <button id="run_tls_tests" type="button" class="btn btn-primary"><i class="fas fa-bolt"></i> Run TLS/SSL Tests</button>
+        <button id="run_tls_tests" type="button" class="btn btn-primary"><i class="fas fa-bolt"></i> {% trans "Run TLS/SSL Tests" %}</button>
       </div>
     </div>
 
@@ -705,7 +705,7 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
     var history_ = [];
     var histpos_ = 0;
     var histtemp_ = 0;
-    var intro = '<h3 style="letter-spacing: 2px">Shell Access</h3><p>' + new Date() + '</p><p>Enter "help" for more information.</p>';
+    var intro = '<h3 style="letter-spacing: 2px">{% trans "Shell Access" %}</h3><p>' + new Date() + '</p><p>{% trans "Enter \"help\" for more information." %}</p>';
     var shell = document.getElementById('shell');
     shell.addEventListener('click', function (e) {
         cmdLine_.focus();
@@ -994,9 +994,9 @@ setInterval( function () {
 var screen_width, screen_height;
 var screenfunc;
 $("#screen").click(function() {
-      var stext = $("#screen").text();
-      if (stext.includes("Show Screen")){
-          $("#screen").html("<i class='fa fa-mobile'></i> Stop Screen");
+      if ($("#screen").attr("data-streaming") !== "1"){
+          $("#screen").attr("data-streaming", "1");
+          $("#screen").html("<i class='fa fa-mobile'></i> " + $("#screen").data("labelStop"));
           print_status('Screen streaming started.')
           touch = "on";
           screenfunc = setInterval(function(){
@@ -1020,7 +1020,8 @@ $("#screen").click(function() {
                });
           }, 2000);
       } else {
-          $("#screen").html("<i class='fa fa-mobile-alt'></i> Show Screen");
+          $("#screen").attr("data-streaming", "0");
+          $("#screen").html("<i class='fa fa-mobile-alt'></i> " + $("#screen").data("labelShow"));
           print_status("Screen streaming stopped.");
           $('#my').attr('src', '/static/img/loading.jpg');
           clearInterval(screenfunc);
@@ -1181,13 +1182,14 @@ $("#ss").click(function() {
 //MobSF CA
 
 $("#rootca").click(function() {
-  var stext = $("#rootca").text();
   var act;
-  if (stext.includes("Remove Root CA")){
-    $("#rootca").html("<i class='fa fa-certificate'></i> Install Root CA");
+  if ($("#rootca").attr("data-ca") === "installed"){
+    $("#rootca").attr("data-ca", "removed");
+    $("#rootca").html("<i class='fa fa-certificate'></i> " + $("#rootca").data("labelInstall"));
     act = "remove";
   } else {
-    $("#rootca").html("<i class='fa fa-certificate'></i> Remove Root CA");
+    $("#rootca").attr("data-ca", "installed");
+    $("#rootca").html("<i class='fa fa-certificate'></i> " + $("#rootca").data("labelRemove"));
     act = "install";
   }
   action(document.location.origin + '/mobsf_ca/', {action: act}, function(json) {
@@ -1205,13 +1207,14 @@ $("#rootca").click(function() {
 //MobSF Global Proxy
 
 $("#proxy").click(function() {
-  var stext = $("#proxy").text();
   var act;
-  if (stext.includes("Unset HTTP(S) Proxy")){
-    $("#proxy").html("<i class='fas fa-eye'></i> Set HTTP(S) Proxy");
+  if ($("#proxy").attr("data-proxy") === "on"){
+    $("#proxy").attr("data-proxy", "off");
+    $("#proxy").html("<i class='fas fa-eye'></i> " + $("#proxy").data("labelSet"));
     act = "unset";
   } else {
-    $("#proxy").html("<i class='fas fa-eye-slash'></i> Unset HTTP(S) Proxy");
+    $("#proxy").attr("data-proxy", "on");
+    $("#proxy").html("<i class='fas fa-eye-slash'></i> " + $("#proxy").data("labelUnset"));
     act = "set";
   }
   action(document.location.origin + '/global_proxy/', {action: act}, function(json) {
@@ -1485,13 +1488,12 @@ function dump(){
 $("#stop").one( "click", function() {
   print_status("Collecting data...");
   //Stop Screen Casting if it's running
-  var stext = $("#screen").text();
-  if (stext.includes("Stop Screen"))
+  if ($("#screen").attr("data-streaming") === "1")
     $("#screen").click();
   action(document.location.origin + '/collect_logs/', { hash: '{{ hash }}'}, function(json) {
     if (json.status==="ok"){
       $('#stop').addClass("btn btn-success");
-      $('#stop').text("Please Wait...");
+      $('#stop').text($("#stop").data("labelWait"));
       print_status("Downloading logs.");
       print_status("Stopping Application.");
     } else{

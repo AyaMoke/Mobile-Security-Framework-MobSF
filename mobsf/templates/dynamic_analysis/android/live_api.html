@@ -57,6 +57,7 @@
 <!-- DataTables -->
 <script src="{% static "adminlte/plugins/datatables/jquery.dataTables.min.js" %} "></script>
 <script src="{% static "adminlte/plugins/datatables-bs4/dataTables.bootstrap4.min.js" %}"></script>
+{% include "base/datatables_i18n.html" %}
 <script type="text/javascript">
 var snip = 100;
 var tbl;
@@ -68,7 +69,7 @@ function change_snip(val){
 
 $(document).ready( function () {
         $.fn.dataTable.ext.errMode = 'none';
-        tbl = $('#autotbl').DataTable( {
+        var liveApiOptions = {
         ajax: '/live_api/?hash={{ hash }}&stream=1',
         deferRender:    true,
         scroller:       true,
@@ -93,7 +94,11 @@ $(document).ready( function () {
                 return JSON.stringify(data)
             }
         }]
-    });
+    };
+    if (window.MOBSF_DATATABLES_LANG) {
+        liveApiOptions.language = window.MOBSF_DATATABLES_LANG;
+    }
+    tbl = $('#autotbl').DataTable(liveApiOptions);
     setInterval( function () {
         tbl.ajax.reload();
     }, 10000 );

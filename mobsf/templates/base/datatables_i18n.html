@@ -1,0 +1,23 @@
+{% load i18n %}
+<script>
+window.MOBSF_DATATABLES_LANG = {
+  search: '{% trans "Search:" %}',
+  searchPlaceholder: '{% trans "Search" %}',
+  info: '{% trans "Showing _START_ to _END_ of _TOTAL_ entries" %}',
+  infoEmpty: '{% trans "Showing 0 to 0 of 0 entries" %}',
+  infoFiltered: '{% trans "(filtered from _MAX_ total entries)" %}',
+  lengthMenu: '{% trans "Show _MENU_ entries" %}',
+  emptyTable: '{% trans "No data available in table" %}',
+  zeroRecords: '{% trans "No matching records found" %}',
+  entries: {
+    _: '{% trans "entries" %}',
+    1: '{% trans "entry" %}'
+  },
+  paginate: {
+    first: '{% trans "First" %}',
+    previous: '{% trans "Previous" %}',
+    next: '{% trans "Next" %}',
+    last: '{% trans "Last" %}'
+  }
+};
+</script>

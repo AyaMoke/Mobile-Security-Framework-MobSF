@@ -479,6 +479,7 @@ else:
 
     # COMMON
     JAVA_DIRECTORY = os.getenv('MOBSF_JAVA_DIRECTORY', '')
+    WKHTMLTOPDF_BINARY = os.getenv('MOBSF_WKHTMLTOPDF_BINARY', '')
 
     """
     Examples:
