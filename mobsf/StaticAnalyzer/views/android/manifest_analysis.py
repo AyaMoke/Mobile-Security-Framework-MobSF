@@ -76,6 +76,50 @@ def escape_manifest_attribute(value):
     return escape(value)
 
 
+def is_account_authenticator_service(node, ns):
+    """Return True if a service provides AccountManager authenticator."""
+    for child in node.childNodes:
+        if child.nodeName == 'intent-filter':
+            for sub in child.childNodes:
+                if (sub.nodeName == 'action'
+                        and sub.getAttribute(f'{ns}:name')
+                        == 'android.accounts.AccountAuthenticator'):
+                    return True
+        if (child.nodeName == 'meta-data'
+                and child.getAttribute(f'{ns}:name')
+                == 'android.accounts.AccountAuthenticator'):
+            return True
+    return False
+
+
+def has_intent_filter(node):
+    """Return True if a manifest component declares an intent-filter."""
+    for child in node.childNodes:
+        if child.nodeName == 'intent-filter':
+            return True
+    return False
+
+
+def is_exported_unspecified(node, ns):
+    """Return True when android:exported is omitted from a component."""
+    return not node.getAttribute(f'{ns}:exported')
+
+
+def application_has_account_authenticator(application, ns):
+    """Return True if the application declares an AccountManager authenticator."""
+    for child in application.childNodes:
+        if (child.nodeName == 'service'
+                and is_account_authenticator_service(child, ns)):
+            return True
+    return False
+
+
+def is_dialog_theme_activity(node, ns):
+    """Return True when an Activity uses a dialog-style theme."""
+    theme = node.getAttribute(f'{ns}:theme')
+    return bool(theme and 'Dialog' in theme)
+
+
 def assetlinks_check(act_name, well_knowns):
     """Well known assetlink check."""
     findings = []
@@ -362,6 +406,8 @@ def manifest_analysis(app_dic, man_data_dic):
                     ret_list.append(('allowbackup_not_set', (), ()))
             if application.getAttribute(f'{ns}:testOnly') == 'true':
                 ret_list.append(('app_in_test_mode', (), ()))
+            has_account_authenticator = application_has_account_authenticator(
+                application, ns)
             for node in application.childNodes:
                 an_or_a = ''
                 if node.nodeName == 'activity':
@@ -381,13 +427,56 @@ def manifest_analysis(app_dic, man_data_dic):
                 elif node.nodeName == 'service':
                     itemname = 'Service'
                     cnt_id = 'ser'
+                    if is_account_authenticator_service(node, ns):
+                        svc_name = escape_manifest_attribute(
+                            node.getAttribute(f'{ns}:name'))
+                        if (svc_name
+                                and node.getAttribute(f'{ns}:exported')
+                                != 'false'):
+                            # JSSEC 5.3.2.1: authenticator Service is private
+                            ret_list.append((
+                                'account_authenticator_service_not_private',
+                                (svc_name,),
+                                (svc_name,),
+                            ))
                 else:
                     itemname = 'NIL'
                 item = ''
+                if itemname != 'NIL':
+                    comp_name = escape_manifest_attribute(
+                        node.getAttribute(f'{ns}:name'))
+                    if (comp_name
+                            and is_exported_unspecified(node, ns)
+                            and not has_intent_filter(node)):
+                        # JSSEC 4.x: declare android:exported explicitly
+                        ret_list.append((
+                            'component_exported_unspecified',
+                            (itemname, comp_name),
+                            (itemname, comp_name),
+                        ))
                 # Checks for Activities
                 if itemname in ['Activity', 'Activity-Alias']:
                     item = node.getAttribute(f'{ns}:name')
                     item = escape_manifest_attribute(item)
+                    if (item
+                            and node.getAttribute(f'{ns}:exported') == 'false'
+                            and has_intent_filter(node)):
+                        # JSSEC 4.1.2.1: no intent-filter on private Activity
+                        ret_list.append((
+                            'private_activity_with_intent_filter',
+                            (item,),
+                            (item,),
+                        ))
+                    if (has_account_authenticator
+                            and item
+                            and is_dialog_theme_activity(node, ns)
+                            and node.getAttribute(f'{ns}:exported') != 'true'):
+                        # JSSEC 5.3.2.3: login Activity must be public
+                        ret_list.append((
+                            'account_authenticator_login_not_public',
+                            (item,),
+                            (item,),
+                        ))
                     # Browsable Activities
                     browse_dic = get_browsable_activities(node, ns)
                     if browse_dic['browsable']:
@@ -436,6 +525,46 @@ def manifest_analysis(app_dic, man_data_dic):
                             and exported_act == 'true'
                             and (launchmode != 'singleInstance' or task_affinity != '')):
                         ret_list.append(('task_hijacking2', (item,), (target_sdk,)))
+
+                if itemname == 'Broadcast Receiver':
+                    recv_name = escape_manifest_attribute(
+                        node.getAttribute(f'{ns}:name'))
+                    if (recv_name
+                            and node.getAttribute(f'{ns}:exported') == 'false'
+                            and has_intent_filter(node)):
+                        # JSSEC 4.2.2.1: no intent-filter on private Receiver
+                        ret_list.append((
+                            'private_receiver_with_intent_filter',
+                            (recv_name,),
+                            (recv_name,),
+                        ))
+
+                if itemname == 'Service':
+                    svc_name = escape_manifest_attribute(
+                        node.getAttribute(f'{ns}:name'))
+                    if (svc_name
+                            and node.getAttribute(f'{ns}:exported') == 'false'
+                            and has_intent_filter(node)
+                            and not is_account_authenticator_service(node, ns)):
+                        # JSSEC 4.4.2.1: no intent-filter on private Service
+                        ret_list.append((
+                            'private_service_with_intent_filter',
+                            (svc_name,),
+                            (svc_name,),
+                        ))
+
+                if itemname == 'Content Provider':
+                    prov_name = escape_manifest_attribute(
+                        node.getAttribute(f'{ns}:name'))
+                    if (prov_name
+                            and node.getAttribute(f'{ns}:exported') == 'false'
+                            and has_intent_filter(node)):
+                        # JSSEC 4.3.2.1: private Provider should not use filters
+                        ret_list.append((
+                            'private_provider_with_intent_filter',
+                            (prov_name,),
+                            (prov_name,),
+                        ))
 
                 # Exported Check
                 item = ''

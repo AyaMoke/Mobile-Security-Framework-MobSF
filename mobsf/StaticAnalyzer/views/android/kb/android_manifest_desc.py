@@ -243,6 +243,109 @@ MANIFEST_DESC = {
         'name': ('Custom signature Permission defined but not enforced'
                  ' on any component (%s)'),
     },
+    'account_authenticator_service_not_private': {
+        'title': ('Account Authenticator Service is not private (%s)'
+                  ' [android:exported is not false]'),
+        'level': 'warning',
+        'description': ('The app declares a Service that provides an Account'
+                        ' Manager authenticator (%s), but it is not a'
+                        ' private Service (android:exported must be'
+                        ' explicitly set to false). This Service is intended'
+                        ' for use only by Account Manager; other'
+                        ' applications must not bind to it. Account Manager'
+                        ' runs with system privilege and can access a'
+                        ' private Service. (JSSEC 5.3.2.1)'),
+        'name': ('Account Authenticator Service is not private (%s)'
+                 ' [android:exported is not false]'),
+    },
+    'account_authenticator_login_not_public': {
+        'title': ('Account Authenticator login Activity is not public (%s)'
+                  ' [android:exported is not true]'),
+        'level': 'warning',
+        'description': ('The app declares an Account Manager authenticator'
+                        ' and a dialog-themed Activity (%s) that is likely'
+                        ' the login screen, but android:exported is not true.'
+                        ' Account Manager must be able to launch the login'
+                        ' Activity from user applications that may use a'
+                        ' different signing key, so the login Activity must be'
+                        ' a public Activity. Treat input as untrusted.'
+                        ' (JSSEC 5.3.2.3)'),
+        'name': ('Account Authenticator login Activity is not public (%s)'
+                 ' [android:exported is not true]'),
+    },
+    'private_activity_with_intent_filter': {
+        'title': ('Private Activity declares an intent-filter (%s)'
+                  ' [android:exported="false"]'),
+        'level': 'warning',
+        'description': ('The app declares a private Activity (%s) with'
+                        ' android:exported="false" but also defines an'
+                        ' intent-filter. Due to how intent filters work, an'
+                        ' implicit Intent meant for this Activity may'
+                        ' unintentionally start another Activity. Private'
+                        ' in-app Activities should use explicit Intents and'
+                        ' must not declare intent-filters. (JSSEC 4.1.2.1)'),
+        'name': ('Private Activity declares an intent-filter (%s)'
+                 ' [android:exported="false"]'),
+    },
+    'private_receiver_with_intent_filter': {
+        'title': ('Private Broadcast Receiver declares an intent-filter (%s)'
+                  ' [android:exported="false"]'),
+        'level': 'warning',
+        'description': ('The app declares a private Broadcast Receiver (%s)'
+                        ' with android:exported="false" but also defines an'
+                        ' intent-filter. Due to how intent filters work, an'
+                        ' implicit Broadcast meant for this Receiver may be'
+                        ' delivered to a public Receiver in another'
+                        ' application with a matching filter. Private'
+                        ' in-app Receivers should use explicit Intents and'
+                        ' must not declare intent-filters. (JSSEC 4.2.2.1)'),
+        'name': ('Private Broadcast Receiver declares an intent-filter (%s)'
+                 ' [android:exported="false"]'),
+    },
+    'private_service_with_intent_filter': {
+        'title': ('Private Service declares an intent-filter (%s)'
+                  ' [android:exported="false"]'),
+        'level': 'warning',
+        'description': ('The app declares a private Service (%s) with'
+                        ' android:exported="false" but also defines an'
+                        ' intent-filter. Due to how intent filters work, an'
+                        ' implicit Intent meant for this Service may start a'
+                        ' public Service in another application with a'
+                        ' matching filter. Private in-app Services should'
+                        ' use explicit Intents and must not declare'
+                        ' intent-filters. Account Authenticator Services'
+                        ' are excluded. (JSSEC 4.4.2.1)'),
+        'name': ('Private Service declares an intent-filter (%s)'
+                 ' [android:exported="false"]'),
+    },
+    'private_provider_with_intent_filter': {
+        'title': ('Private Content Provider declares an intent-filter (%s)'
+                  ' [android:exported="false"]'),
+        'level': 'warning',
+        'description': ('The app declares a private Content Provider (%s)'
+                        ' with android:exported="false" but also defines an'
+                        ' intent-filter. Content Providers are normally'
+                        ' addressed by authority URI; intent-filters are'
+                        ' unusual and can cause unexpected resolution'
+                        ' behavior. Private in-app Content Providers should'
+                        ' be accessed by explicit content:// URIs and'
+                        ' must not declare intent-filters.'
+                        ' (JSSEC 4.3.2.1)'),
+        'name': ('Private Content Provider declares an intent-filter (%s)'
+                 ' [android:exported="false"]'),
+    },
+    'component_exported_unspecified': {
+        'title': ('%s (%s) does not explicitly set android:exported'),
+        'level': 'info',
+        'description': ('The %s %s omits android:exported. JSSEC requires'
+                        ' explicitly setting exported to true or false'
+                        ' instead of relying on platform defaults, which'
+                        ' can differ by Android version and component type.'
+                        ' For components without an intent-filter, declare'
+                        ' android:exported="false" when the component is'
+                        ' private. (JSSEC 4.1.3.1)'),
+        'name': ('%s (%s) does not explicitly set android:exported'),
+    },
     'improper_provider_permission': {
         'title': 'Improper Content Provider Permissions [%s]',
         'level': 'warning',
