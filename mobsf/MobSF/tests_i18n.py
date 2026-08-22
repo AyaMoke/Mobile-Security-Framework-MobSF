@@ -95,3 +95,39 @@ class HomeI18nTests(TestCase):
         self.assertContains(response, 'パッケージをダウンロードしてスキャン')
         self.assertContains(response, 'スキャン')
         self.assertContains(response, 'ABOUT')
+
+
+@override_settings(
+    DISABLE_AUTHENTICATION='1',
+)
+class RecentScansI18nTests(TestCase):
+    """Recent scans page language switching."""
+
+    def setUp(self):
+        self.client = Client()
+
+    def test_recent_scans_default_english(self):
+        """Recent scans table labels are English by default."""
+        response = self.client.get(reverse('recent'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Recent Scans')
+        self.assertContains(response, 'APP')
+        self.assertContains(response, 'SCAN DATE')
+        self.assertContains(response, 'Items per page')
+        self.assertContains(response, 'Previous')
+        self.assertContains(response, 'Next')
+
+    def test_recent_scans_japanese_after_set_language(self):
+        """Recent scans page is translated after language switch."""
+        self.client.post(
+            reverse('set_language'),
+            {'language': 'ja', 'next': reverse('recent')},
+        )
+        response = self.client.get(reverse('recent'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '最近のスキャン')
+        self.assertContains(response, 'アプリ')
+        self.assertContains(response, 'スキャン日時')
+        self.assertContains(response, '表示件数')
+        self.assertContains(response, '前へ')
+        self.assertContains(response, '次へ')

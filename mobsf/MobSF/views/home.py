@@ -21,6 +21,7 @@ from django.shortcuts import (
     render,
 )
 from django.template.defaulttags import register
+from django.utils.translation import gettext_lazy as _
 
 from mobsf.MobSF.forms import FormUtil, UploadFileForm
 from mobsf.MobSF.utils import (
@@ -307,7 +308,7 @@ def recent_scans(request, page_size=10, page_number=1):
         entry['DYNAMIC_REPORT_EXISTS'] = report_file.exists()
         entries.append(entry)
     context = {
-        'title': 'Recent Scans',
+        'title': _('Recent Scans'),
         'entries': entries,
         'version': settings.MOBSF_VER,
         'page_obj': page_obj,

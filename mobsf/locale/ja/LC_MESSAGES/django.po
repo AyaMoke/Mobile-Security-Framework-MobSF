@@ -92,3 +92,76 @@ msgstr "ここにドロップ！"
 #: mobsf/templates/general/home.html
 msgid "Download & Scan Package"
 msgstr "パッケージをダウンロードしてスキャン"
+
+#: mobsf/MobSF/views/home.py
+#: mobsf/templates/general/recent.html
+msgid "Recent Scans"
+msgstr "最近のスキャン"
+
+#: mobsf/templates/general/recent.html
+msgid "View scan progress in the"
+msgstr "スキャン進行状況:"
+
+#: mobsf/templates/general/recent.html
+msgid "Scan Queue"
+msgstr "スキャンキュー"
+
+#: mobsf/templates/general/recent.html
+msgid "APP"
+msgstr "アプリ"
+
+#: mobsf/templates/general/recent.html
+msgid "FILE"
+msgstr "ファイル"
+
+#: mobsf/templates/general/recent.html
+msgid "TYPE"
+msgstr "種類"
+
+#: mobsf/templates/general/recent.html
+msgid "HASH"
+msgstr "ハッシュ"
+
+#: mobsf/templates/general/recent.html
+msgid "SCAN DATE"
+msgstr "スキャン日時"
+
+#: mobsf/templates/general/recent.html
+msgid "ACTIONS"
+msgstr "操作"
+
+#: mobsf/templates/general/recent.html
+msgid "MobSF Scorecard"
+msgstr "MobSF スコアカード"
+
+#: mobsf/templates/general/recent.html
+msgid "Static Report"
+msgstr "静的レポート"
+
+#: mobsf/templates/general/recent.html
+msgid "Dynamic Report"
+msgstr "動的レポート"
+
+#: mobsf/templates/general/recent.html
+msgid "scan not completed"
+msgstr "スキャン未完了"
+
+#: mobsf/templates/general/recent.html
+msgid "Diff or Compare"
+msgstr "差分・比較"
+
+#: mobsf/templates/general/recent.html
+msgid "Delete Scan"
+msgstr "スキャン削除"
+
+#: mobsf/templates/general/recent.html
+msgid "Previous"
+msgstr "前へ"
+
+#: mobsf/templates/general/recent.html
+msgid "Next"
+msgstr "次へ"
+
+#: mobsf/templates/general/recent.html
+msgid "Items per page"
+msgstr "表示件数"
