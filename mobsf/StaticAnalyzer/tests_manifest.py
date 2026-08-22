@@ -1,0 +1,126 @@
+# -*- coding: utf_8 -*-
+"""Unit tests for Android manifest analysis rules."""
+
+from defusedxml.minidom import parseString
+
+from django.test import TestCase
+from django.utils.html import escape
+
+from mobsf.StaticAnalyzer.views.android.manifest_analysis import (
+    manifest_analysis,
+)
+
+CUSTOM_DANGEROUS = 'custom_permission_dangerous'
+
+
+def _analyze(body):
+    """Run manifest_analysis on a minimal AndroidManifest snippet."""
+    xml = (
+        '<?xml version="1.0" encoding="utf-8"?>'
+        '<manifest xmlns:android='
+        '"http://schemas.android.com/apk/res/android"'
+        ' package="com.example.app">'
+        '<uses-sdk android:minSdkVersion="33"'
+        ' android:targetSdkVersion="34"/>'
+        f'{body}'
+        '<application android:name=".App"/>'
+        '</manifest>'
+    )
+    app_dic = {
+        'md5': '0' * 32,
+        'manifest_parsed_xml': parseString(xml),
+        'manifest_namespace': 'android',
+        'zipped': 'apk',
+        'app_dir': '.',
+    }
+    man_data_dic = {
+        'min_sdk': '33',
+        'categories': [],
+        'perm': {},
+    }
+    return manifest_analysis(app_dic, man_data_dic)
+
+
+def _rules(result):
+    return [item['rule'] for item in result['manifest_anal']]
+
+
+def _findings(result, rule):
+    return [item for item in result['manifest_anal'] if item['rule'] == rule]
+
+
+class CustomDangerousPermissionTests(TestCase):
+    """JSSEC 5.2.2.2 custom permission protectionLevel checks."""
+
+    def test_dangerous_protection_level_is_reported(self):
+        """Flag custom permission defined as dangerous."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.BAD"'
+            ' android:protectionLevel="dangerous"/>')
+        hits = _findings(result, CUSTOM_DANGEROUS)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]['severity'], 'warning')
+        self.assertIn('com.example.permission.BAD', hits[0]['title'])
+        self.assertIn('JSSEC 5.2.2.2', hits[0]['description'])
+
+    def test_dangerous_hex_protection_level_is_reported(self):
+        """Flag apktool/androguard hex encoding of dangerous."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.BAD"'
+            ' android:protectionLevel="0x00000001"/>')
+        self.assertIn(CUSTOM_DANGEROUS, _rules(result))
+
+    def test_signature_protection_level_is_not_reported(self):
+        """Do not flag custom permission defined as signature."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.GOOD"'
+            ' android:protectionLevel="signature"/>')
+        self.assertNotIn(CUSTOM_DANGEROUS, _rules(result))
+
+    def test_normal_protection_level_is_not_reported(self):
+        """Do not flag custom permission defined as normal."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.NORMAL"'
+            ' android:protectionLevel="normal"/>')
+        self.assertNotIn(CUSTOM_DANGEROUS, _rules(result))
+
+    def test_omitted_protection_level_is_not_reported(self):
+        """Android default is normal when protectionLevel is omitted."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.DEFAULT"/>')
+        self.assertNotIn(CUSTOM_DANGEROUS, _rules(result))
+
+    def test_uses_permission_is_not_reported(self):
+        """Do not confuse uses-permission with a custom permission definition."""
+        result = _analyze(
+            '<uses-permission'
+            ' android:name="android.permission.CAMERA"/>')
+        self.assertNotIn(CUSTOM_DANGEROUS, _rules(result))
+
+    def test_uses_permission_does_not_hide_custom_dangerous(self):
+        """A uses-permission tag must not suppress a dangerous definition."""
+        result = _analyze(
+            '<uses-permission'
+            ' android:name="android.permission.CAMERA"/>'
+            '<permission'
+            ' android:name="com.example.permission.BAD"'
+            ' android:protectionLevel="dangerous"/>')
+        self.assertEqual(len(_findings(result, CUSTOM_DANGEROUS)), 1)
+
+    def test_permission_name_is_escaped(self):
+        """Escape attacker-controlled permission names in findings."""
+        result = _analyze(
+            '<permission android:name="com.example.a&lt;b&gt;c"'
+            ' android:protectionLevel="dangerous"/>')
+        hits = _findings(result, CUSTOM_DANGEROUS)
+        self.assertEqual(len(hits), 1)
+        escaped = escape('com.example.a<b>c')
+        self.assertIn(escaped, hits[0]['title'])
+        self.assertIn(escaped, hits[0]['description'])
+        self.assertNotIn('<b>', hits[0]['title'])
+        self.assertNotIn('<b>', hits[0]['description'])

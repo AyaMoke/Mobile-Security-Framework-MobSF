@@ -185,6 +185,19 @@ MANIFEST_DESC = {
                         'platform level.'),
         'name': 'Activity (%s) is vulnerable to StrandHogg 2.0',
     },
+    'custom_permission_dangerous': {
+        'title': ('Custom Permission with dangerous protectionLevel'
+                  ' (%s) [android:protectionLevel="dangerous"]'),
+        'level': 'warning',
+        'description': ('The app defines a custom permission (%s) with'
+                        ' protectionLevel="dangerous". Other apps can request'
+                        ' this permission at install or runtime, including'
+                        ' apps signed with a different certificate. Prefer'
+                        ' signature protection unless a dangerous level is'
+                        ' required. (JSSEC 5.2.2.2)'),
+        'name': ('Custom Permission with dangerous protectionLevel'
+                 ' (%s) [android:protectionLevel="dangerous"]'),
+    },
     'improper_provider_permission': {
         'title': 'Improper Content Provider Permissions [%s]',
         'level': 'warning',

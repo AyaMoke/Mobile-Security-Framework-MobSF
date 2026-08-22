@@ -261,6 +261,15 @@ def manifest_analysis(app_dic, man_data_dic):
 
                 permission_dict[permission.getAttribute(
                     f'{ns}:name')] = protectionlevel
+                if protectionlevel == 'dangerous':
+                    perm_name = escape_manifest_attribute(
+                        permission.getAttribute(f'{ns}:name'))
+                    if perm_name:
+                        ret_list.append((
+                            'custom_permission_dangerous',
+                            (perm_name,),
+                            (perm_name,),
+                        ))
             elif permission.getAttribute(f'{ns}:name'):
                 permission_dict[permission.getAttribute(
                     f'{ns}:name')] = 'normal'
