@@ -50,3 +50,68 @@ def translate_finding(rule_id, field, default_text, language=None):
     if not translated or translated == msgid:
         return default_text
     return translated
+
+
+def localize_code_findings(code_analysis, language=None):
+    """Translate code-analysis finding descriptions in place."""
+    if not code_analysis:
+        return
+    findings = code_analysis.get('findings') or {}
+    for rule_id, details in findings.items():
+        metadata = details.get('metadata') or {}
+        if 'description' not in metadata:
+            continue
+        metadata['description'] = translate_finding(
+            rule_id,
+            'description',
+            metadata['description'],
+            language,
+        )
+
+
+def localize_manifest_findings(manifest_analysis, language=None):
+    """Translate manifest finding fields in place."""
+    if not manifest_analysis:
+        return
+    for item in manifest_analysis.get('manifest_findings') or []:
+        rule_id = item.get('rule')
+        if not rule_id:
+            continue
+        for field in ('title', 'description', 'name'):
+            if field not in item:
+                continue
+            item[field] = translate_finding(
+                rule_id,
+                field,
+                item[field],
+                language,
+            )
+
+
+def localize_behaviour_findings(behaviour, language=None):
+    """Translate behaviour-analysis finding descriptions in place."""
+    if not behaviour:
+        return
+    for rule_id, details in behaviour.items():
+        metadata = details.get('metadata') or {}
+        if 'description' not in metadata:
+            continue
+        metadata['description'] = translate_finding(
+            rule_id,
+            'description',
+            metadata['description'],
+            language,
+        )
+
+
+def localize_android_context(context, language=None):
+    """Apply display-time finding translations to an Android scan context."""
+    if not context:
+        return context
+    lang = language or translation.get_language() or settings.LANGUAGE_CODE
+    if lang.startswith('en'):
+        return context
+    localize_code_findings(context.get('code_analysis'), lang)
+    localize_manifest_findings(context.get('manifest_analysis'), lang)
+    localize_behaviour_findings(context.get('behaviour'), lang)
+    return context

@@ -18,3 +18,12 @@ msgstr ""
 "安全でない WebView 実装です。WebView が SSL 証明書エラーを無視し、"
 "任意の SSL 証明書を受け入れます。このアプリケーションは "
 "MITM 攻撃に対して脆弱です。"
+
+msgid "app_is_debuggable.title"
+msgstr "アプリでデバッグが有効 [android:debuggable=true]"
+
+msgid "app_is_debuggable.description"
+msgstr ""
+"アプリでデバッグが有効になっており、リバースエンジニアがデバッガを"
+"接続しやすくなっています。スタックトレースのダンプやデバッグ用"
+"ヘルパークラスへのアクセスが可能になります。"

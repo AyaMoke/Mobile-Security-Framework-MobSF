@@ -4,6 +4,7 @@ import logging
 from django.conf import settings
 from django.db.models import QuerySet
 
+from mobsf.MobSF.finding_i18n import localize_android_context
 from mobsf.MobSF.utils import (
     append_scan_status,
     get_scan_logs,
@@ -94,7 +95,7 @@ def get_context_from_db_entry(db_entry: QuerySet) -> dict:
             'logs': get_scan_logs(db_entry[0].MD5),
             'sbom': python_dict(db_entry[0].SBOM),
         }
-        return context
+        return localize_android_context(context)
     except Exception:
         msg = 'Fetching data from the DB failed.'
         logger.exception(msg)
@@ -169,7 +170,7 @@ def get_context_from_analysis(app_dic,
             'logs': get_scan_logs(app_dic['md5']),
             'sbom': code_an_dic['sbom'],
         }
-        return context
+        return localize_android_context(context)
     except Exception as exp:
         msg = 'Rendering to Template failed.'
         logger.exception(msg)
