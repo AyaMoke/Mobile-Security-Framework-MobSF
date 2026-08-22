@@ -245,8 +245,10 @@ def manifest_analysis(app_dic, man_data_dic):
         permission_dict = {}
         do_netsec = False
         debuggable = False
+        package = man_data_dic.get('packagename') or ''
         # PERMISSION
         for permission in permissions:
+            raw_name = permission.getAttribute(f'{ns}:name')
             if permission.getAttribute(f'{ns}:protectionLevel'):
                 protectionlevel = permission.getAttribute(
                     f'{ns}:protectionLevel')
@@ -259,10 +261,8 @@ def manifest_analysis(app_dic, man_data_dic):
                 elif protectionlevel == '0x00000003':
                     protectionlevel = 'signatureOrSystem'
 
-                permission_dict[permission.getAttribute(
-                    f'{ns}:name')] = protectionlevel
-                perm_name = escape_manifest_attribute(
-                    permission.getAttribute(f'{ns}:name'))
+                permission_dict[raw_name] = protectionlevel
+                perm_name = escape_manifest_attribute(raw_name)
                 if perm_name and protectionlevel == 'dangerous':
                     ret_list.append((
                         'custom_permission_dangerous',
@@ -275,17 +275,26 @@ def manifest_analysis(app_dic, man_data_dic):
                         (perm_name,),
                         (perm_name,),
                     ))
-            elif permission.getAttribute(f'{ns}:name'):
-                permission_dict[permission.getAttribute(
-                    f'{ns}:name')] = 'normal'
+            elif raw_name:
+                permission_dict[raw_name] = 'normal'
                 # Android default protectionLevel is normal when omitted
-                perm_name = escape_manifest_attribute(
-                    permission.getAttribute(f'{ns}:name'))
+                perm_name = escape_manifest_attribute(raw_name)
                 if perm_name:
                     ret_list.append((
                         'custom_permission_normal',
                         (perm_name,),
                         (perm_name,),
+                    ))
+            # JSSEC 5.2.2.6: custom permission name should start with package
+            if (package and raw_name
+                    and not raw_name.startswith(f'{package}.')):
+                perm_name = escape_manifest_attribute(raw_name)
+                pkg_esc = escape_manifest_attribute(package)
+                if perm_name and pkg_esc:
+                    ret_list.append((
+                        'custom_permission_naming',
+                        (perm_name, pkg_esc),
+                        (perm_name, pkg_esc),
                     ))
         # GENERAL
         if man_data_dic['min_sdk'] and int(man_data_dic['min_sdk']) < ANDROID_8_0_LEVEL:

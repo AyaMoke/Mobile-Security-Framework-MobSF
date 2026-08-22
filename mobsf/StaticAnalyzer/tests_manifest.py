@@ -12,15 +12,16 @@ from mobsf.StaticAnalyzer.views.android.manifest_analysis import (
 
 CUSTOM_DANGEROUS = 'custom_permission_dangerous'
 CUSTOM_NORMAL = 'custom_permission_normal'
+CUSTOM_NAMING = 'custom_permission_naming'
 
 
-def _analyze(body):
+def _analyze(body, packagename='com.example.app'):
     """Run manifest_analysis on a minimal AndroidManifest snippet."""
     xml = (
         '<?xml version="1.0" encoding="utf-8"?>'
         '<manifest xmlns:android='
         '"http://schemas.android.com/apk/res/android"'
-        ' package="com.example.app">'
+        f' package="{packagename}">'
         '<uses-sdk android:minSdkVersion="33"'
         ' android:targetSdkVersion="34"/>'
         f'{body}'
@@ -38,6 +39,7 @@ def _analyze(body):
         'min_sdk': '33',
         'categories': [],
         'perm': {},
+        'packagename': packagename,
     }
     return manifest_analysis(app_dic, man_data_dic)
 
@@ -191,6 +193,68 @@ class CustomNormalPermissionTests(TestCase):
         hits = _findings(result, CUSTOM_NORMAL)
         self.assertEqual(len(hits), 1)
         escaped = escape('com.example.a<b>c')
+        self.assertIn(escaped, hits[0]['title'])
+        self.assertIn(escaped, hits[0]['description'])
+        self.assertNotIn('<b>', hits[0]['title'])
+        self.assertNotIn('<b>', hits[0]['description'])
+
+
+class CustomPermissionNamingTests(TestCase):
+    """JSSEC 5.2.2.6 custom permission name prefix checks."""
+
+    def test_name_without_package_prefix_is_reported(self):
+        """Flag custom permission that does not start with package."""
+        result = _analyze(
+            '<permission'
+            ' android:name="foo.permission.READ"'
+            ' android:protectionLevel="signature"/>')
+        hits = _findings(result, CUSTOM_NAMING)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]['severity'], 'info')
+        self.assertIn('foo.permission.READ', hits[0]['title'])
+        self.assertIn('com.example.app', hits[0]['title'])
+        self.assertIn('JSSEC 5.2.2.6', hits[0]['description'])
+
+    def test_name_with_package_prefix_is_not_reported(self):
+        """Do not flag names that start with the package name."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.permission.READ"'
+            ' android:protectionLevel="signature"/>')
+        self.assertNotIn(CUSTOM_NAMING, _rules(result))
+
+    def test_package_prefix_without_permission_segment_is_ok(self):
+        """Only require package prefix, not a literal .permission. segment."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.FOO"'
+            ' android:protectionLevel="signature"/>')
+        self.assertNotIn(CUSTOM_NAMING, _rules(result))
+
+    def test_missing_package_skips_naming_check(self):
+        """Skip naming rule when package name is unavailable."""
+        result = _analyze(
+            '<permission'
+            ' android:name="foo.permission.READ"'
+            ' android:protectionLevel="signature"/>',
+            packagename='')
+        self.assertNotIn(CUSTOM_NAMING, _rules(result))
+
+    def test_uses_permission_is_not_reported(self):
+        """Do not confuse uses-permission with a custom permission definition."""
+        result = _analyze(
+            '<uses-permission'
+            ' android:name="android.permission.CAMERA"/>')
+        self.assertNotIn(CUSTOM_NAMING, _rules(result))
+
+    def test_permission_name_is_escaped(self):
+        """Escape attacker-controlled permission names in findings."""
+        result = _analyze(
+            '<permission android:name="evil&lt;b&gt;name"'
+            ' android:protectionLevel="signature"/>')
+        hits = _findings(result, CUSTOM_NAMING)
+        self.assertEqual(len(hits), 1)
+        escaped = escape('evil<b>name')
         self.assertIn(escaped, hits[0]['title'])
         self.assertIn(escaped, hits[0]['description'])
         self.assertNotIn('<b>', hits[0]['title'])

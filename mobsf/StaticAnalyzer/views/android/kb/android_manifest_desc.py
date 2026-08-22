@@ -213,6 +213,20 @@ MANIFEST_DESC = {
         'name': ('Custom Permission with normal protectionLevel'
                  ' (%s) [android:protectionLevel="normal"]'),
     },
+    'custom_permission_naming': {
+        'title': ('Custom Permission name does not extend package name'
+                  ' (%s) [expected prefix: %s.]'),
+        'level': 'info',
+        'description': ('The app defines a custom permission (%s) whose name'
+                        ' does not start with the application package (%s).'
+                        ' When multiple apps define the same permission name,'
+                        ' the protectionLevel of the app installed first'
+                        ' wins, which can disable signature protection or'
+                        ' cause unintended behavior. Prefer names such as'
+                        ' (package).permission.(id). (JSSEC 5.2.2.6)'),
+        'name': ('Custom Permission name does not extend package name'
+                 ' (%s) [expected prefix: %s.]'),
+    },
     'improper_provider_permission': {
         'title': 'Improper Content Provider Permissions [%s]',
         'level': 'warning',
