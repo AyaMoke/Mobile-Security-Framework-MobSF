@@ -1,0 +1,20 @@
+# Finding / report strings for MobSF (Track C).
+# msgid format: <rule_id>.<field>  (field: title, description, name)
+#
+# Compile after edits:
+#   pybabel compile -d mobsf/locale -l ja -D findings
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MobSF\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "android_webview_ignore_ssl.description"
+msgstr ""
+"安全でない WebView 実装です。WebView が SSL 証明書エラーを無視し、"
+"任意の SSL 証明書を受け入れます。このアプリケーションは "
+"MITM 攻撃に対して脆弱です。"
