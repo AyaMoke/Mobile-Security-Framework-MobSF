@@ -11,6 +11,7 @@ from mobsf.StaticAnalyzer.views.android.manifest_analysis import (
 )
 
 CUSTOM_DANGEROUS = 'custom_permission_dangerous'
+CUSTOM_NORMAL = 'custom_permission_normal'
 
 
 def _analyze(body):
@@ -80,16 +81,16 @@ class CustomDangerousPermissionTests(TestCase):
             ' android:protectionLevel="signature"/>')
         self.assertNotIn(CUSTOM_DANGEROUS, _rules(result))
 
-    def test_normal_protection_level_is_not_reported(self):
-        """Do not flag custom permission defined as normal."""
+    def test_normal_protection_level_is_not_dangerous(self):
+        """Normal custom permission is not a dangerous finding."""
         result = _analyze(
             '<permission'
             ' android:name="com.example.permission.NORMAL"'
             ' android:protectionLevel="normal"/>')
         self.assertNotIn(CUSTOM_DANGEROUS, _rules(result))
 
-    def test_omitted_protection_level_is_not_reported(self):
-        """Android default is normal when protectionLevel is omitted."""
+    def test_omitted_protection_level_is_not_dangerous(self):
+        """Omitted protectionLevel is normal, not dangerous."""
         result = _analyze(
             '<permission'
             ' android:name="com.example.permission.DEFAULT"/>')
@@ -118,6 +119,76 @@ class CustomDangerousPermissionTests(TestCase):
             '<permission android:name="com.example.a&lt;b&gt;c"'
             ' android:protectionLevel="dangerous"/>')
         hits = _findings(result, CUSTOM_DANGEROUS)
+        self.assertEqual(len(hits), 1)
+        escaped = escape('com.example.a<b>c')
+        self.assertIn(escaped, hits[0]['title'])
+        self.assertIn(escaped, hits[0]['description'])
+        self.assertNotIn('<b>', hits[0]['title'])
+        self.assertNotIn('<b>', hits[0]['description'])
+
+
+class CustomNormalPermissionTests(TestCase):
+    """JSSEC 5.2.2.5 custom permission protectionLevel=normal checks."""
+
+    def test_normal_protection_level_is_reported(self):
+        """Flag custom permission defined as normal."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.NORMAL"'
+            ' android:protectionLevel="normal"/>')
+        hits = _findings(result, CUSTOM_NORMAL)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]['severity'], 'info')
+        self.assertIn('com.example.permission.NORMAL', hits[0]['title'])
+        self.assertIn('JSSEC 5.2.2.5', hits[0]['description'])
+
+    def test_normal_hex_protection_level_is_reported(self):
+        """Flag apktool/androguard hex encoding of normal."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.NORMAL"'
+            ' android:protectionLevel="0x00000000"/>')
+        self.assertIn(CUSTOM_NORMAL, _rules(result))
+
+    def test_omitted_protection_level_is_reported(self):
+        """Android default is normal when protectionLevel is omitted."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.DEFAULT"/>')
+        hits = _findings(result, CUSTOM_NORMAL)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]['severity'], 'info')
+
+    def test_signature_protection_level_is_not_reported(self):
+        """Do not flag custom permission defined as signature."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.GOOD"'
+            ' android:protectionLevel="signature"/>')
+        self.assertNotIn(CUSTOM_NORMAL, _rules(result))
+
+    def test_dangerous_is_not_reported_as_normal(self):
+        """Dangerous custom permission uses the dangerous rule only."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.permission.BAD"'
+            ' android:protectionLevel="dangerous"/>')
+        self.assertNotIn(CUSTOM_NORMAL, _rules(result))
+        self.assertIn(CUSTOM_DANGEROUS, _rules(result))
+
+    def test_uses_permission_is_not_reported(self):
+        """Do not confuse uses-permission with a custom permission definition."""
+        result = _analyze(
+            '<uses-permission'
+            ' android:name="android.permission.INTERNET"/>')
+        self.assertNotIn(CUSTOM_NORMAL, _rules(result))
+
+    def test_permission_name_is_escaped(self):
+        """Escape attacker-controlled permission names in findings."""
+        result = _analyze(
+            '<permission android:name="com.example.a&lt;b&gt;c"'
+            ' android:protectionLevel="normal"/>')
+        hits = _findings(result, CUSTOM_NORMAL)
         self.assertEqual(len(hits), 1)
         escaped = escape('com.example.a<b>c')
         self.assertIn(escaped, hits[0]['title'])

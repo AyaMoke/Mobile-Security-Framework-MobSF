@@ -198,6 +198,21 @@ MANIFEST_DESC = {
         'name': ('Custom Permission with dangerous protectionLevel'
                  ' (%s) [android:protectionLevel="dangerous"]'),
     },
+    'custom_permission_normal': {
+        'title': ('Custom Permission with normal protectionLevel'
+                  ' (%s) [android:protectionLevel="normal"]'),
+        'level': 'info',
+        'description': ('The app defines a custom permission (%s) with'
+                        ' protectionLevel="normal" (Android\'s default when'
+                        ' protectionLevel is omitted). Any app can obtain'
+                        ' this permission by declaring uses-permission, so'
+                        ' it cannot protect components from malware.'
+                        ' Inter-app use also depends on install order and'
+                        ' can break availability. Prefer signature'
+                        ' protection for in-house IPC. (JSSEC 5.2.2.5)'),
+        'name': ('Custom Permission with normal protectionLevel'
+                 ' (%s) [android:protectionLevel="normal"]'),
+    },
     'improper_provider_permission': {
         'title': 'Improper Content Provider Permissions [%s]',
         'level': 'warning',

@@ -261,18 +261,32 @@ def manifest_analysis(app_dic, man_data_dic):
 
                 permission_dict[permission.getAttribute(
                     f'{ns}:name')] = protectionlevel
-                if protectionlevel == 'dangerous':
-                    perm_name = escape_manifest_attribute(
-                        permission.getAttribute(f'{ns}:name'))
-                    if perm_name:
-                        ret_list.append((
-                            'custom_permission_dangerous',
-                            (perm_name,),
-                            (perm_name,),
-                        ))
+                perm_name = escape_manifest_attribute(
+                    permission.getAttribute(f'{ns}:name'))
+                if perm_name and protectionlevel == 'dangerous':
+                    ret_list.append((
+                        'custom_permission_dangerous',
+                        (perm_name,),
+                        (perm_name,),
+                    ))
+                elif perm_name and protectionlevel == 'normal':
+                    ret_list.append((
+                        'custom_permission_normal',
+                        (perm_name,),
+                        (perm_name,),
+                    ))
             elif permission.getAttribute(f'{ns}:name'):
                 permission_dict[permission.getAttribute(
                     f'{ns}:name')] = 'normal'
+                # Android default protectionLevel is normal when omitted
+                perm_name = escape_manifest_attribute(
+                    permission.getAttribute(f'{ns}:name'))
+                if perm_name:
+                    ret_list.append((
+                        'custom_permission_normal',
+                        (perm_name,),
+                        (perm_name,),
+                    ))
         # GENERAL
         if man_data_dic['min_sdk'] and int(man_data_dic['min_sdk']) < ANDROID_8_0_LEVEL:
             minsdk = man_data_dic.get('min_sdk')
