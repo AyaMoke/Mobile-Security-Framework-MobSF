@@ -17,6 +17,7 @@ from django.contrib.auth.forms import (
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required as lg
+from django.utils.translation import gettext_lazy as _
 
 from mobsf.MobSF.security import (
     sanitize_redirect,
@@ -75,7 +76,7 @@ def login_view(request):
     else:
         form = AuthenticationForm()
     context = {
-        'title': 'Sign In',
+        'title': _('Sign In'),
         'version': settings.VERSION,
         'next': redirect_url,
         'form': form,

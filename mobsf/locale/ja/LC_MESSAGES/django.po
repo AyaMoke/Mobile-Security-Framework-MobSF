@@ -1,0 +1,74 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MobSF\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-19 00:00+0000\n"
+"PO-Revision-Date: 2026-08-19 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: mobsf/MobSF/views/authentication.py
+msgid "Sign In"
+msgstr "ログイン"
+
+#: mobsf/templates/auth/login.html
+msgid "Sign in to access"
+msgstr "サインインしてアクセス"
+
+#: mobsf/templates/auth/login.html
+msgid "Username"
+msgstr "ユーザー名"
+
+#: mobsf/templates/auth/login.html
+msgid "Password"
+msgstr "パスワード"
+
+#: mobsf/templates/auth/login.html
+msgid "Sign in with SSO"
+msgstr "SSOでサインイン"
+
+#: mobsf/templates/base/nav.html
+msgid "RECENT SCANS"
+msgstr "最近のスキャン"
+
+#: mobsf/templates/base/nav.html
+msgid "STATIC ANALYZER"
+msgstr "静的解析"
+
+#: mobsf/templates/base/nav.html
+msgid "DYNAMIC ANALYZER"
+msgstr "動的解析"
+
+#: mobsf/templates/base/nav.html
+msgid "DONATE ♥"
+msgstr "寄付 ♥"
+
+#: mobsf/templates/base/nav.html
+msgid "Admin"
+msgstr "管理者"
+
+#: mobsf/templates/base/nav.html
+msgid "Change Password"
+msgstr "パスワード変更"
+
+#: mobsf/templates/base/nav.html
+msgid "User Management"
+msgstr "ユーザー管理"
+
+#: mobsf/templates/base/nav.html
+msgid "Logout"
+msgstr "ログアウト"
+
+#: mobsf/templates/base/nav.html
+msgid "Search"
+msgstr "検索"

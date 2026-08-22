@@ -1,5 +1,5 @@
 {% extends "base/base_layout.html" %}
-{% load static %}
+{% load static i18n %}
 {% block sidebar_option %}
 sidebar-collapse
 {% endblock %}
@@ -14,8 +14,21 @@ sidebar-collapse
                <div class="card-body">
                   <div class="h-100 d-flex align-items-center justify-content-center">
                      <div class="login-box">
-                        <div class="login-logo">
-                           <a href="">Sign in to access</a>
+                        <div class="login-logo d-flex justify-content-between align-items-center">
+                           <a href="">{% trans "Sign in to access" %}</a>
+                           <form action="{% url 'set_language' %}" method="post" class="ml-3 mb-0">
+                              {% csrf_token %}
+                              <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                              <select name="language" class="form-control form-control-sm" onchange="this.form.submit()">
+                                 {% get_current_language as LANGUAGE_CODE %}
+                                 {% get_available_languages as LANGUAGES %}
+                                 {% for lang_code, lang_name in LANGUAGES %}
+                                 <option value="{{ lang_code }}"{% if lang_code == LANGUAGE_CODE %} selected{% endif %}>
+                                    {{ lang_name }}
+                                 </option>
+                                 {% endfor %}
+                              </select>
+                           </form>
                         </div>
                         <div class="card">
                            <div class="card-body login-card-body">
@@ -27,7 +40,7 @@ sidebar-collapse
                                  {% csrf_token %}
                                  {{ form.non_field_errors }}
                                  <div class="input-group mb-3">
-                                    <input type="username" name="username" class="form-control" placeholder="Username">
+                                    <input type="username" name="username" class="form-control" placeholder="{% trans 'Username' %}">
                                     <div class="input-group-append">
                                        <div class="input-group-text">
                                           <span class="fas fa-user"></span>
@@ -38,7 +51,7 @@ sidebar-collapse
                                  <small> {{ err }} </small><br>
                                  {% endfor %}
                                  <div class="input-group mb-3">
-                                    <input type="password" name="password" class="form-control" placeholder="Password">
+                                    <input type="password" name="password" class="form-control" placeholder="{% trans 'Password' %}">
                                     <div class="input-group-append">
                                        <div class="input-group-text">
                                           <span class="fas fa-lock"></span>
@@ -59,7 +72,7 @@ sidebar-collapse
                                        </div> -->
                                  </div>
                                  <div class="col-12">
-                                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                                    <button type="submit" class="btn btn-primary btn-block">{% trans "Sign In" %}</button>
                                  </div>
                               </form>
                               {% endif %}
@@ -67,7 +80,7 @@ sidebar-collapse
                               <hr>
                               <p>
                               <div class="col-12">
-                                 <a href="{% url 'saml_login' %}?next={{next}}" class="btn btn-primary btn-block">Sign in with SSO</a>
+                                 <a href="{% url 'saml_login' %}?next={{next}}" class="btn btn-primary btn-block">{% trans "Sign in with SSO" %}</a>
                               </div>
                               </p>
                               {% endif %}
