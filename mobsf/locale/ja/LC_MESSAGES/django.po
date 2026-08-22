@@ -72,3 +72,23 @@ msgstr "ログアウト"
 #: mobsf/templates/base/nav.html
 msgid "Search"
 msgstr "検索"
+
+#: mobsf/templates/general/home.html
+msgid "SCANS"
+msgstr "スキャン"
+
+#: mobsf/templates/general/home.html
+msgid "Upload & Analyze"
+msgstr "アップロードして解析"
+
+#: mobsf/templates/general/home.html
+msgid "Drag & Drop anywhere!"
+msgstr "どこにでもドラッグ＆ドロップ！"
+
+#: mobsf/templates/general/home.html
+msgid "Drop anywhere!"
+msgstr "ここにドロップ！"
+
+#: mobsf/templates/general/home.html
+msgid "Download & Scan Package"
+msgstr "パッケージをダウンロードしてスキャン"

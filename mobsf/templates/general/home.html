@@ -1,4 +1,4 @@
-{% load static %}
+{% load static i18n %}
 <!DOCTYPE html>
 <html lang="en">
    <head>
@@ -20,8 +20,8 @@
 
     <div class="d-flex h-100 p-3 mx-auto flex-column">  
         <nav class="nav nav-masthead justify-content-center">
-            <a class="nav-link active" href="{% url 'recent' %}">SCANS</a>
-            <a class="nav-link" href="{% url 'dynamic' %}">DYNAMIC ANALYZER</a>
+            <a class="nav-link active" href="{% url 'recent' %}">{% trans "SCANS" %}</a>
+            <a class="nav-link" href="{% url 'dynamic' %}">{% trans "DYNAMIC ANALYZER" %}</a>
             <div class="pad">
                 <img src="{% static "img/mobsf_logo.png" %}" alt="MobSF Logo" height="30" width="90" />
             </div>  
@@ -31,16 +31,31 @@
             <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle"><i class="fa fa-user-circle" aria-hidden="true"></i> </a>
             <a class="nav-link"></a>
             <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow" style="left: 0px; right: inherit;">
-                <li><a href="#" class="dropdown-item"> <small>{{ request.user.username }} <span class="badge badge-primary"> {% if user.is_staff %} Admin {% else %}{{ request.user.groups.all.0 }} {% endif %}</span></small></a></li>
+                <li><a href="#" class="dropdown-item"> <small>{{ request.user.username }} <span class="badge badge-primary"> {% if user.is_staff %} {% trans "Admin" %} {% else %}{{ request.user.groups.all.0 }} {% endif %}</span></small></a></li>
                 <li class="dropdown-divider"></li>
-                <li><a href="{% url 'change_password' %}" class="dropdown-item"><i class="fa fa-asterisk" aria-hidden="true"></i> Change Password </a></li>
-                {% if user.is_staff %}<li><a href="{% url 'users' %}" class="dropdown-item"><i class="fa fa-users" aria-hidden="true"></i> User Management </a></li>{% endif %}
-                <li><a href="{% url 'logout' %}" class="dropdown-item"><i class="fa fa-power-off" aria-hidden="true"></i> Logout </a></li>
+                <li><a href="{% url 'change_password' %}" class="dropdown-item"><i class="fa fa-asterisk" aria-hidden="true"></i> {% trans "Change Password" %} </a></li>
+                {% if user.is_staff %}<li><a href="{% url 'users' %}" class="dropdown-item"><i class="fa fa-users" aria-hidden="true"></i> {% trans "User Management" %} </a></li>{% endif %}
+                <li><a href="{% url 'logout' %}" class="dropdown-item"><i class="fa fa-power-off" aria-hidden="true"></i> {% trans "Logout" %} </a></li>
             </ul>
             {% endif %}
             <a class="nav-link">
                 <form action="/search" method="GET">
-                    <input name="query" type="text" class="form-control form-control-sm" placeholder="Search">
+                    <input name="query" type="text" class="form-control form-control-sm" placeholder="{% trans 'Search' %}">
+                </form>
+            </a>
+            <a class="nav-link">
+                <form action="{% url 'set_language' %}" method="post" class="mb-0">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                    <select name="language" class="form-control form-control-sm" onchange="this.form.submit()">
+                        {% get_current_language as LANGUAGE_CODE %}
+                        {% get_available_languages as LANGUAGES %}
+                        {% for lang_code, lang_name in LANGUAGES %}
+                        <option value="{{ lang_code }}"{% if lang_code == LANGUAGE_CODE %} selected{% endif %}>
+                            {{ lang_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
                 </form>
             </a>
         </nav>
@@ -53,7 +68,7 @@
         <main role="main" class="inner cover">
             <div class="inner cover">
                 <div style="visibility:hidden; opacity:0" id="drop">
-                <div id="textnode">Drop anywhere!</div>
+                <div id="textnode">{% trans "Drop anywhere!" %}</div>
                 </div>
                 </br>
                 <form id="upload_form" enctype="multipart/form-data" method="post">
@@ -61,10 +76,10 @@
                 <div class="fileUpload btn btn-lg btn-secondary" id="but">
                     <input type="file" name="file" id="uploadFile" placeholder="Choose File" multiple>
                     <span class="fas fa-cloud-upload-alt"></span>
-                    Upload &amp; Analyze
+                    {% trans "Upload & Analyze" %}
                 </div>
                 <br />
-                <small><i>Drag &amp; Drop anywhere!</i></small>
+                <small><i>{% trans "Drag & Drop anywhere!" %}</i></small>
                 <p></p>
                 <h5 class="lead" id="status"></h5>
                 <progress id="progressBar" value="0" max="100" style="width:300px;visibility:hidden;" ></progress>
@@ -73,10 +88,10 @@
         </main>
 
         <footer class="mastfoot mt-auto">
-            <input type="download" id="package" class="form-control form-control-sm" placeholder="Download & Scan Package"/>
+            <input type="download" id="package" class="form-control form-control-sm" placeholder="{% trans 'Download & Scan Package' %}"/>
             <p></p>
             <div class="inner">
-                <h6> <a href="{% url 'recent' %}">RECENT SCANS</a>  |  <a href="{% url 'dynamic' %}">DYNAMIC ANALYZER</a>  |  <a href="{% url 'api_docs' %}">API</a>   |  <a href="{% url 'donate' %}">DONATE ♥</a> |  <a target="_blank"
+                <h6> <a href="{% url 'recent' %}">{% trans "RECENT SCANS" %}</a>  |  <a href="{% url 'dynamic' %}">{% trans "DYNAMIC ANALYZER" %}</a>  |  <a href="{% url 'api_docs' %}">API</a>   |  <a href="{% url 'donate' %}">{% trans "DONATE ♥" %}</a> |  <a target="_blank"
                     href="https://mobsf.github.io/docs/#/">DOCS</a>  | <a href="{% url 'about' %}">ABOUT</a></h6>
                 </br>
                 <p>&copy; {% now "Y" %}  Mobile Security Framework - MobSF {{ version }}</p>

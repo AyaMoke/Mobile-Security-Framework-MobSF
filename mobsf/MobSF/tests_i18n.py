@@ -63,3 +63,35 @@ class LoginI18nTests(TestCase):
         self.assertContains(response, 'ABOUT')
         self.assertNotContains(response, 'RECENT SCANS')
         self.assertNotContains(response, 'STATIC ANALYZER')
+
+
+@override_settings(
+    DISABLE_AUTHENTICATION='1',
+)
+class HomeI18nTests(TestCase):
+    """Static analyzer home screen language switching."""
+
+    def setUp(self):
+        self.client = Client()
+
+    def test_home_page_default_english(self):
+        """Home upload screen shows English strings by default."""
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Upload & Analyze')
+        self.assertContains(response, 'Drag & Drop anywhere!')
+        self.assertContains(response, 'Download & Scan Package')
+
+    def test_home_page_japanese_after_set_language(self):
+        """Home upload screen is translated after language switch."""
+        self.client.post(
+            reverse('set_language'),
+            {'language': 'ja', 'next': reverse('home')},
+        )
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'アップロードして解析')
+        self.assertContains(response, 'どこにでもドラッグ＆ドロップ！')
+        self.assertContains(response, 'パッケージをダウンロードしてスキャン')
+        self.assertContains(response, 'スキャン')
+        self.assertContains(response, 'ABOUT')
