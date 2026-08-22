@@ -13,9 +13,13 @@ from mobsf.StaticAnalyzer.views.android.manifest_analysis import (
 CUSTOM_DANGEROUS = 'custom_permission_dangerous'
 CUSTOM_NORMAL = 'custom_permission_normal'
 CUSTOM_NAMING = 'custom_permission_naming'
+CUSTOM_SIG_PROVIDER = 'custom_permission_signature_not_enforced'
 
 
-def _analyze(body, packagename='com.example.app'):
+def _analyze(
+        body,
+        packagename='com.example.app',
+        application='<application android:name=".App"/>'):
     """Run manifest_analysis on a minimal AndroidManifest snippet."""
     xml = (
         '<?xml version="1.0" encoding="utf-8"?>'
@@ -25,7 +29,7 @@ def _analyze(body, packagename='com.example.app'):
         '<uses-sdk android:minSdkVersion="33"'
         ' android:targetSdkVersion="34"/>'
         f'{body}'
-        '<application android:name=".App"/>'
+        f'{application}'
         '</manifest>'
     )
     app_dic = {
@@ -255,6 +259,93 @@ class CustomPermissionNamingTests(TestCase):
         hits = _findings(result, CUSTOM_NAMING)
         self.assertEqual(len(hits), 1)
         escaped = escape('evil<b>name')
+        self.assertIn(escaped, hits[0]['title'])
+        self.assertIn(escaped, hits[0]['description'])
+        self.assertNotIn('<b>', hits[0]['title'])
+        self.assertNotIn('<b>', hits[0]['description'])
+
+
+class CustomSignaturePermissionProviderTests(TestCase):
+    """JSSEC 5.2.2.3 signature permission provider-side definition checks."""
+
+    def test_signature_without_component_enforcement_is_reported(self):
+        """Flag signature permission not used to protect any component."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.permission.SIG"'
+            ' android:protectionLevel="signature"/>')
+        hits = _findings(result, CUSTOM_SIG_PROVIDER)
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]['severity'], 'warning')
+        self.assertIn('com.example.app.permission.SIG', hits[0]['title'])
+        self.assertIn('JSSEC 5.2.2.3', hits[0]['description'])
+
+    def test_signature_hex_without_enforcement_is_reported(self):
+        """Flag apktool/androguard hex encoding of signature."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.permission.SIG"'
+            ' android:protectionLevel="0x00000002"/>')
+        self.assertIn(CUSTOM_SIG_PROVIDER, _rules(result))
+
+    def test_signature_orsystem_without_enforcement_is_reported(self):
+        """Flag signatureOrSystem permission without component enforcement."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.permission.SIGSYS"'
+            ' android:protectionLevel="signatureOrSystem"/>')
+        self.assertIn(CUSTOM_SIG_PROVIDER, _rules(result))
+
+    def test_signature_enforced_on_activity_is_not_reported(self):
+        """Provider-side definition protecting an activity is OK."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.permission.SIG"'
+            ' android:protectionLevel="signature"/>'
+            '<activity android:name=".SecureActivity"'
+            ' android:permission="com.example.app.permission.SIG"'
+            ' android:exported="false"/>')
+        self.assertNotIn(CUSTOM_SIG_PROVIDER, _rules(result))
+
+    def test_signature_enforced_on_application_is_not_reported(self):
+        """Application-level permission enforcement counts as provider-side."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.permission.SIG"'
+            ' android:protectionLevel="signature"/>',
+            application=(
+                '<application android:name=".App"'
+                ' android:permission="com.example.app.permission.SIG"/>'
+            ))
+        self.assertNotIn(CUSTOM_SIG_PROVIDER, _rules(result))
+
+    def test_signature_enforced_on_service_is_not_reported(self):
+        """Provider-side definition protecting a service is OK."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.permission.SIG"'
+            ' android:protectionLevel="signature"/>'
+            '<service android:name=".SecureService"'
+            ' android:permission="com.example.app.permission.SIG"'
+            ' android:exported="false"/>')
+        self.assertNotIn(CUSTOM_SIG_PROVIDER, _rules(result))
+
+    def test_normal_permission_is_not_reported(self):
+        """Normal custom permissions use the normal rule, not this one."""
+        result = _analyze(
+            '<permission'
+            ' android:name="com.example.app.permission.NORMAL"'
+            ' android:protectionLevel="normal"/>')
+        self.assertNotIn(CUSTOM_SIG_PROVIDER, _rules(result))
+
+    def test_permission_name_is_escaped(self):
+        """Escape attacker-controlled permission names in findings."""
+        result = _analyze(
+            '<permission android:name="com.example.app.a&lt;b&gt;c"'
+            ' android:protectionLevel="signature"/>')
+        hits = _findings(result, CUSTOM_SIG_PROVIDER)
+        self.assertEqual(len(hits), 1)
+        escaped = escape('com.example.app.a<b>c')
         self.assertIn(escaped, hits[0]['title'])
         self.assertIn(escaped, hits[0]['description'])
         self.assertNotIn('<b>', hits[0]['title'])

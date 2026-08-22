@@ -227,6 +227,22 @@ MANIFEST_DESC = {
         'name': ('Custom Permission name does not extend package name'
                  ' (%s) [expected prefix: %s.]'),
     },
+    'custom_permission_signature_not_enforced': {
+        'title': ('Custom signature Permission defined but not enforced'
+                  ' on any component (%s)'),
+        'level': 'warning',
+        'description': ('The app defines a custom permission (%s) with'
+                        ' signature or signatureOrSystem protectionLevel,'
+                        ' but no component (or application) declares'
+                        ' android:permission with that name. Signature'
+                        ' permissions should be defined only by the'
+                        ' provider-side app that protects a component;'
+                        ' defining them on a user-side app can make the'
+                        ' permission undefined after uninstall and break'
+                        ' other apps. (JSSEC 5.2.2.3)'),
+        'name': ('Custom signature Permission defined but not enforced'
+                 ' on any component (%s)'),
+    },
     'improper_provider_permission': {
         'title': 'Improper Content Provider Permissions [%s]',
         'level': 'warning',

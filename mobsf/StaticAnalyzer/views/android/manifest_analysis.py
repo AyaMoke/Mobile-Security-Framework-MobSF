@@ -246,6 +246,20 @@ def manifest_analysis(app_dic, man_data_dic):
         do_netsec = False
         debuggable = False
         package = man_data_dic.get('packagename') or ''
+        # Permissions enforced on components (provider-side usage)
+        enforced_permissions = set()
+        for tag in (
+            'application',
+            'activity',
+            'activity-alias',
+            'service',
+            'receiver',
+            'provider',
+        ):
+            for node in mfxml.getElementsByTagName(tag):
+                enforced = node.getAttribute(f'{ns}:permission')
+                if enforced:
+                    enforced_permissions.add(enforced)
         # PERMISSION
         for permission in permissions:
             raw_name = permission.getAttribute(f'{ns}:name')
@@ -272,6 +286,16 @@ def manifest_analysis(app_dic, man_data_dic):
                 elif perm_name and protectionlevel == 'normal':
                     ret_list.append((
                         'custom_permission_normal',
+                        (perm_name,),
+                        (perm_name,),
+                    ))
+                elif (perm_name
+                        and protectionlevel in (
+                            'signature', 'signatureOrSystem')
+                        and raw_name not in enforced_permissions):
+                    # JSSEC 5.2.2.3: define only on provider-side apps
+                    ret_list.append((
+                        'custom_permission_signature_not_enforced',
                         (perm_name,),
                         (perm_name,),
                     ))
